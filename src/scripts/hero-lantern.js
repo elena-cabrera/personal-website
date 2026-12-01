@@ -21,8 +21,8 @@
   const COOL = 0.965; // how slowly lit motes fade back into the dark
 
   const PALETTE = {
-    dark: { mote: '255, 186, 120', glow: '255, 170, 95', base: 0.035, glowA: 0.07, core: '255, 214, 160' },
-    light: { mote: '146, 84, 20', glow: '245, 158, 60', base: 0.05, glowA: 0.09, core: '217, 119, 6' },
+    dark: { mote: '255, 186, 120', glow: '255, 170, 95', base: 0.035, glowA: 0.07, core: '255, 214, 160', gain: 0.85 },
+    light: { mote: '180, 83, 9', glow: '251, 146, 60', base: 0.06, glowA: 0.16, core: '234, 88, 12', gain: 1 },
   };
 
   let w = 0;
@@ -139,7 +139,7 @@
       m.lit = Math.max(m.lit * cool, l);
 
       const twinkle = reduceMotion ? 1 : 0.75 + Math.sin(t * 2.2 + m.phase) * 0.25;
-      const a = pal.base + m.lit * 0.85 * twinkle;
+      const a = pal.base + m.lit * pal.gain * twinkle;
       if (a < 0.01) continue;
       ctx.globalAlpha = a;
       const s = m.size + m.lit * 0.6;
