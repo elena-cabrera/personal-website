@@ -1617,3 +1617,28 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
     background-clip: text;
   }
 }
+
+/* Hero lantern: dust in the dark, revealed by a small light that follows the cursor */
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-lantern {
+  position: absolute;
+  z-index: -1;
+  top: -6rem;
+  bottom: -6rem;
+  left: 50%;
+  width: min(72rem, 100vw - 1.5rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+}
+
+.hero-lantern canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

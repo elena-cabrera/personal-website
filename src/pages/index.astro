@@ -10,7 +10,10 @@ const posts = (await getCollection('blog')).sort(
 
 <BaseLayout>
   <main class="px-4 py-16 flex flex-col gap-20 max-w-[46rem] mx-auto">
-    <section id="hero" class="flex gap-4 items-start">
+    <section id="hero" class="hero flex gap-4 items-start">
+      <div class="hero-lantern" aria-hidden="true">
+        <canvas data-hero-lantern></canvas>
+      </div>
       <img
         src="/assets/images/profile/me.jpg"
         alt="Elena Cabrera Casquet profile picture"
@@ -408,5 +411,6 @@ const posts = (await getCollection('blog')).sort(
     import '../scripts/scroll-timeline.js';
     import '../scripts/reveal.js';
     import '../scripts/tech-stickers.js';
+    import '../scripts/hero-lantern.js';
   </script>
 </BaseLayout>
