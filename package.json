@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "generate:llms": "node --experimental-strip-types scripts/generate-llms-txt.mjs",
     "capture:previews": "node scripts/capture-previews.mjs",
+    "generate:og": "node scripts/generate-og-video.mjs",
     "build": "npm run generate:llms && astro build",
     "preview": "astro preview",
     "astro": "astro"
