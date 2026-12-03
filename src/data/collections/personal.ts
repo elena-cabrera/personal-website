@@ -178,4 +178,13 @@ export const personal: CollectionItem[] = [
       'Minimal white personal site with a huge high-contrast display name, left-rail nav, and scrapbook photo collage; hovering nav and company links sweeps a pink–coral–gold–blue rainbow gradient across the letters as the text gently scales up.',
     tags: ['personal', 'design'],
   },
+  {
+    id: 'personal-nexvyn',
+    type: 'personal',
+    title: 'Nexvyn',
+    url: 'https://nexvyn.dev/',
+    description:
+      'Narrow white single-column Design Engineer portfolio in Inter with handwritten Caveat section labels; project cards toggle grid/list with rolling-digit star counters, a “psst, it’s a game” cue to a pixel island, and a lotus-pond illustrated footer.',
+    tags: ['personal', 'design'],
+  },
 ];
