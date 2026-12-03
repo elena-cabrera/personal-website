@@ -1,5 +1,5 @@
 {
-  "captured": 110,
+  "captured": 111,
   "skipped": 0,
   "failed": [
     {
@@ -1285,6 +1285,16 @@
       "bytes": 15058,
       "error": null,
       "path": "/workspace/public/assets/images/collections/previews/personal-bharadwhat.webp"
+    },
+    {
+      "id": "personal-nexvyn",
+      "title": "Nexvyn",
+      "url": "https://nexvyn.dev/",
+      "ok": true,
+      "skipped": false,
+      "bytes": 6620,
+      "path": "/workspace/public/assets/images/collections/previews/personal-nexvyn.webp",
+      "error": null
     }
   ]
 }
