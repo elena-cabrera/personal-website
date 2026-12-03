@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogCard from '../components/BlogCard.astro';
+import HandSectionTitle from '../components/HandSectionTitle.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort(
@@ -70,7 +71,7 @@ const posts = (await getCollection('blog')).sort(
     </section>
 
     <section id="about-me" class="scroll-mt-14" data-reveal-group>
-      <h2 class="section-title" data-reveal>about me</h2>
+      <HandSectionTitle doodle="leaf">about me</HandSectionTitle>
       <div class="space-y-4">
         <p class="prose-body transition-colors" data-reveal>
           Based in <span class="prose-em">Madrid</span>, but originally from
@@ -87,7 +88,7 @@ const posts = (await getCollection('blog')).sort(
     </section>
 
     <section id="work" class="scroll-mt-14" data-reveal-group>
-      <h2 class="section-title" data-reveal>work</h2>
+      <HandSectionTitle doodle="briefcase">work</HandSectionTitle>
       <p class="prose-body transition-colors" data-reveal>
         I started out as a Business Consultant, but soon realized I'd rather
         <span class="prose-em">build things</span> than make slides about them. Since
@@ -222,13 +223,37 @@ const posts = (await getCollection('blog')).sort(
     </section>
 
     <section id="tech-stack" class="scroll-mt-14" data-reveal-group>
-      <h2 class="section-title" data-reveal>tech stack</h2>
+      <HandSectionTitle doodle="stack">tech stack</HandSectionTitle>
       <p class="prose-body transition-colors" data-reveal>
         As a developer, I've worked with the following technologies. I particularly
         enjoy working with Python and FastAPI, but I'm also comfortable with frontend
         technologies.
       </p>
-      <ul class="mt-6 flex flex-wrap justify-between gap-y-5 list-none pl-0">
+      <div class="stack-note-wrap mt-6">
+        <div class="stack-note" aria-hidden="true">
+          <span class="stack-note__label">my daily stack</span>
+          <svg
+            class="stack-note__arrow"
+            viewBox="0 0 54 36"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M42 3 C30 8 16 14 10 24 C7 29 7 31 9 33"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 26 C7 30 10 33 9 33 C14 31 18 27 20 23"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <ul class="flex flex-wrap justify-between gap-y-5 list-none pl-0">
         <li class="tech-sticker" data-reveal>
           <div class="tech-sticker__logo" data-sticker-src="/assets/images/stack/python.webp">
             <img src="/assets/images/stack/python.webp" alt="" loading="lazy" />
@@ -278,10 +303,11 @@ const posts = (await getCollection('blog')).sort(
           >
         </li>
       </ul>
+      </div>
     </section>
 
     <section id="projects" class="scroll-mt-14" data-reveal-group>
-      <h2 class="section-title" data-reveal>projects</h2>
+      <HandSectionTitle doodle="spark">projects</HandSectionTitle>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-2 list-none pl-0">
         <li
           class="group rounded-lg p-1 -m-2 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:shadow-sm transition-all duration-200"
@@ -377,7 +403,7 @@ const posts = (await getCollection('blog')).sort(
     </section>
 
     <section id="blog" class="scroll-mt-14" data-reveal-group>
-      <h2 class="section-title" data-reveal>blog</h2>
+      <HandSectionTitle doodle="book">blog</HandSectionTitle>
       <ul class="mt-2 flex flex-col gap-3">
         {
           posts.map((post) => (

@@ -5,6 +5,7 @@
 @theme {
   --font-sans: "Inter", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Reenie Beanie", cursive;
 }
 
 @font-face {
@@ -61,6 +62,367 @@ html {
 
 .dark .section-title {
   color: #71717a;
+}
+
+/* Home handwritten section labels (accent layer; body type unchanged) */
+.section-title--hand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-hand), "Reenie Beanie", cursive;
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: none;
+  color: #52525b;
+}
+
+.dark .section-title--hand {
+  color: #a1a1aa;
+}
+
+.section-title__doodle {
+  display: inline-flex;
+  width: 1.05rem;
+  height: 1.05rem;
+  color: #a1a1aa;
+  transform: translateY(0.05rem) rotate(-6deg);
+  opacity: 0.85;
+}
+
+.dark .section-title__doodle {
+  color: #71717a;
+}
+
+.section-title__doodle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Stack sticker arrow note — desktop only so it never overlaps on mobile */
+.stack-note-wrap {
+  position: relative;
+}
+
+.stack-note {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: -2.75rem;
+  width: 7.25rem;
+  pointer-events: none;
+  color: #71717a;
+  transform: rotate(3deg);
+  z-index: 1;
+}
+
+.dark .stack-note {
+  color: #a1a1aa;
+}
+
+.stack-note__label {
+  display: block;
+  font-family: var(--font-hand), "Reenie Beanie", cursive;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.stack-note__arrow {
+  display: block;
+  width: 3.5rem;
+  height: 2.25rem;
+  margin-top: 0.05rem;
+  margin-left: 1.6rem;
+}
+
+@media (min-width: 720px) {
+  .stack-note-wrap {
+    padding-top: 2.85rem;
+  }
+
+  .stack-note {
+    display: block;
+    top: 0.15rem;
+  }
+}
+
+/* Footer Lanzarote scene + signature */
+.site-footer {
+  position: relative;
+}
+
+.footer-scene {
+  margin: 0 0 0.85rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.footer-scene__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 9.5rem;
+}
+
+.footer-sky {
+  fill: #f8fafc;
+  transition: fill 700ms ease;
+}
+
+.footer-stroke {
+  stroke: #a1a1aa;
+  transition: stroke 700ms ease;
+}
+
+.footer-stroke--soft {
+  stroke: #d4d4d8;
+}
+
+.footer-sun,
+.footer-moon {
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease,
+    fill 700ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.footer-sun {
+  fill: #fbbf24;
+  opacity: 0.85;
+}
+
+.footer-moon {
+  fill: #e4e4e7;
+  opacity: 0;
+}
+
+.footer-stars {
+  fill: #fafafa;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.footer-house__body {
+  fill: #fafafa;
+  stroke: #a1a1aa;
+  stroke-width: 1.1;
+  transition: fill 700ms ease, stroke 700ms ease;
+}
+
+.footer-house__roof {
+  fill: #f4f4f5;
+  stroke: #a1a1aa;
+  stroke-width: 1;
+  transition: fill 700ms ease, stroke 700ms ease;
+}
+
+.footer-window,
+.footer-door {
+  fill: #86efac;
+  stroke: #71717a;
+  stroke-width: 0.9;
+  transition: fill 700ms ease, stroke 700ms ease;
+}
+
+.footer-door {
+  fill: #4ade80;
+}
+
+/* Dawn */
+[data-tod="dawn"] .footer-sky {
+  fill: #fff1e8;
+}
+[data-tod="dawn"] .footer-sun {
+  fill: #fb923c;
+  opacity: 0.9;
+  transform: translate(-28px, 18px) scale(0.9);
+}
+[data-tod="dawn"] .footer-moon {
+  opacity: 0;
+}
+[data-tod="dawn"] .footer-stars {
+  opacity: 0;
+}
+
+/* Day */
+[data-tod="day"] .footer-sky {
+  fill: #f1f5f9;
+}
+[data-tod="day"] .footer-sun {
+  fill: #fbbf24;
+  opacity: 0.9;
+  transform: translate(0, 0) scale(1);
+}
+[data-tod="day"] .footer-moon {
+  opacity: 0;
+}
+[data-tod="day"] .footer-stars {
+  opacity: 0;
+}
+
+/* Dusk */
+[data-tod="dusk"] .footer-sky {
+  fill: #f3e8ff;
+}
+[data-tod="dusk"] .footer-sun {
+  fill: #f97316;
+  opacity: 0.85;
+  transform: translate(36px, 22px) scale(0.85);
+}
+[data-tod="dusk"] .footer-moon {
+  opacity: 0.15;
+  transform: translate(12px, 8px);
+}
+[data-tod="dusk"] .footer-stars {
+  opacity: 0.15;
+}
+[data-tod="dusk"] .footer-window,
+[data-tod="dusk"] .footer-door {
+  fill: #fde68a;
+}
+
+/* Night */
+[data-tod="night"] .footer-sky {
+  fill: #dbe4f5;
+}
+[data-tod="night"] .footer-sun {
+  opacity: 0;
+  transform: translate(0, 24px) scale(0.6);
+}
+[data-tod="night"] .footer-moon {
+  fill: #f8fafc;
+  opacity: 0.95;
+  transform: translate(8px, 0);
+}
+[data-tod="night"] .footer-stars {
+  fill: #64748b;
+  opacity: 0.9;
+}
+[data-tod="night"] .footer-house__body {
+  fill: #f8fafc;
+}
+[data-tod="night"] .footer-window {
+  fill: #fbbf24;
+}
+[data-tod="night"] .footer-door {
+  fill: #f59e0b;
+}
+
+/* Dark mode footer scene */
+.dark .footer-sky {
+  fill: #18181b;
+}
+.dark .footer-stroke {
+  stroke: #71717a;
+}
+.dark .footer-stroke--soft {
+  stroke: #52525b;
+}
+.dark .footer-house__body {
+  fill: #27272a;
+  stroke: #71717a;
+}
+.dark .footer-house__roof {
+  fill: #3f3f46;
+  stroke: #71717a;
+}
+.dark .footer-window,
+.dark .footer-door {
+  fill: #166534;
+  stroke: #a1a1aa;
+}
+.dark .footer-door {
+  fill: #15803d;
+}
+
+.dark [data-tod="dawn"] .footer-sky {
+  fill: #1c1917;
+}
+.dark [data-tod="dawn"] .footer-sun {
+  fill: #fb923c;
+}
+.dark [data-tod="day"] .footer-sky {
+  fill: #18181b;
+}
+.dark [data-tod="dusk"] .footer-sky {
+  fill: #1e1b2e;
+}
+.dark [data-tod="dusk"] .footer-window,
+.dark [data-tod="dusk"] .footer-door {
+  fill: #fbbf24;
+}
+.dark [data-tod="night"] .footer-sky {
+  fill: #09090b;
+}
+.dark [data-tod="night"] .footer-moon {
+  fill: #f4f4f5;
+}
+.dark [data-tod="night"] .footer-stars {
+  fill: #fafafa;
+  opacity: 0.9;
+}
+.dark [data-tod="night"] .footer-house__body {
+  fill: #18181b;
+}
+.dark [data-tod="night"] .footer-window {
+  fill: #fbbf24;
+}
+.dark [data-tod="night"] .footer-door {
+  fill: #f59e0b;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.footer-signature {
+  display: block;
+  width: 6.75rem;
+  height: 2rem;
+  color: #71717a;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dark .footer-signature {
+  color: #a1a1aa;
+}
+
+.footer-signature path {
+  fill: none;
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-sky,
+  .footer-stroke,
+  .footer-sun,
+  .footer-moon,
+  .footer-stars,
+  .footer-house__body,
+  .footer-house__roof,
+  .footer-window,
+  .footer-door {
+    transition: none;
+  }
+
+  .footer-signature path {
+    transition: none !important;
+  }
 }
 
 .site-nav {
