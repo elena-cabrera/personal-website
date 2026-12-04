@@ -9,12 +9,12 @@ const prefix = showBackButton ? '/' : '';
 const wrapClass = wide ? 'max-w-6xl px-6' : 'max-w-[46rem] px-4';
 ---
 
-<nav class="site-nav bg-white/65 dark:bg-zinc-950/55 transition-colors">
+<nav class="site-nav bg-white/65 dark:bg-zinc-950/55 transition-colors" data-site-nav>
   <div class:list={['mx-auto py-1.5', wrapClass]}>
     {
       showBackButton ? (
-        <div class="flex items-center justify-between gap-4">
-          <a href="/" aria-label="Back to home">
+        <div class="flex items-center justify-between gap-3 sm:gap-4">
+          <a href="/" aria-label="Back to home" class="site-nav__back">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -28,7 +28,7 @@ const wrapClass = wide ? 'max-w-6xl px-6' : 'max-w-[46rem] px-4';
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
           </a>
-          <ul class="flex flex-wrap gap-x-1 gap-y-0 items-center justify-end">
+          <ul class="flex flex-wrap gap-x-0.5 sm:gap-x-1 gap-y-0 items-center justify-end">
             <li>
               <a href={`${prefix}#about-me`}>about me</a>
             </li>
@@ -51,7 +51,7 @@ const wrapClass = wide ? 'max-w-6xl px-6' : 'max-w-[46rem] px-4';
           </ul>
         </div>
       ) : (
-        <ul class="flex flex-wrap gap-x-1 gap-y-0 items-center justify-center sm:justify-end">
+        <ul class="flex flex-wrap gap-x-0.5 sm:gap-x-1 gap-y-0 items-center justify-center sm:justify-end">
           <li>
             <a href="#about-me">about me</a>
           </li>
@@ -76,3 +76,7 @@ const wrapClass = wide ? 'max-w-6xl px-6' : 'max-w-[46rem] px-4';
     }
   </div>
 </nav>
+
+<script>
+  import '../scripts/nav-active.js';
+</script>
