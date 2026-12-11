@@ -1,17 +1,29 @@
 ---
+import LivingAsciiBand from './LivingAsciiBand.astro';
+
 interface Props {
   wide?: boolean;
+  /** Living ASCII band mode; sea by default, sky ready for later. */
+  asciiVariant?: 'sea' | 'sky';
 }
 
-const { wide = false } = Astro.props;
+const { wide = false, asciiVariant = 'sea' } = Astro.props;
 const wrapClass = wide ? 'max-w-6xl px-6' : 'max-w-[46rem] px-4';
 ---
 
-<footer
-  class:list={[
-    'text-xs text-gray-400 dark:text-zinc-500 border-t border-gray-100 dark:border-zinc-900 py-5 mx-auto transition-colors',
-    wrapClass,
-  ]}
->
-  © 2026 Elena Cabrera Casquet. All rights reserved.
+<footer class="w-full">
+  <div
+    class:list={[
+      'text-xs text-gray-400 dark:text-zinc-500 border-t border-gray-100 dark:border-zinc-900 py-5 mx-auto transition-colors',
+      wrapClass,
+    ]}
+  >
+    © 2026 Elena Cabrera Casquet. All rights reserved.
+  </div>
+  <LivingAsciiBand
+    variant={asciiVariant}
+    label={asciiVariant === 'sky'
+      ? 'Decorative living ASCII sky'
+      : 'Decorative living ASCII sea'}
+  />
 </footer>
