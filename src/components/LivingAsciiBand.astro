@@ -1,0 +1,94 @@
+---
+/**
+ * Full-width living ASCII band (sea by default; pass variant="sky" for clouds).
+ * The WebGL module is dynamically imported only when this block nears the viewport
+ * (Astro client:visible-style island without a UI framework).
+ */
+interface Props {
+  /** Visual mode: sea waves (default) or drifting sky/clouds. */
+  variant?: 'sea' | 'sky';
+  /** Accessible label for the decorative canvas. */
+  label?: string;
+}
+
+const { variant = 'sea', label = 'Decorative living ASCII sea' } = Astro.props;
+---
+
+<section
+  class="living-ascii-band"
+  data-living-ascii-root
+  aria-hidden="true"
+>
+  <canvas
+    class="living-ascii-band__canvas"
+    data-living-ascii
+    data-variant={variant}
+    role="img"
+    aria-label={label}
+  ></canvas>
+</section>
+
+<script>
+  function bootLivingAsciiIsland() {
+    const targets = [...document.querySelectorAll('[data-living-ascii]')];
+    if (!targets.length) return;
+
+    let loading = false;
+
+    const load = async () => {
+      if (loading) return;
+      loading = true;
+      const { mountLivingAsciiBand } = await import(
+        '../scripts/living-ascii-band.js'
+      );
+      for (const el of targets) {
+        if (!(el instanceof HTMLCanvasElement)) continue;
+        const variant = el.dataset.variant === 'sky' ? 'sky' : 'sea';
+        mountLivingAsciiBand(el, { variant });
+      }
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      load();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        load();
+      },
+      { root: null, rootMargin: '160px 0px', threshold: 0 }
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+
+  bootLivingAsciiIsland();
+</script>
+
+<style>
+  .living-ascii-band {
+    display: block;
+    width: 100%;
+    /* Reserve space to avoid CLS; ~180–260px desktop, smaller on mobile. */
+    height: clamp(11.25rem, 16vw, 16.25rem);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .living-ascii-band__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 640px) {
+    .living-ascii-band {
+      height: clamp(7.5rem, 32vw, 10.5rem);
+    }
+  }
+</style>
