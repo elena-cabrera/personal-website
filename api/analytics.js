@@ -28,10 +28,11 @@ async function visits(projectId, days) {
   const isoDate = (time) => new Date(time).toISOString().slice(0, 10);
   const today = isoDate(Date.now());
   const first = Date.parse(today) - (days - 1) * DAY;
-  // Dates, not times: given a time, the total leaves today out.
+  // To include today, totals want its date and top lists want the time it is now.
   const range = { projectId, since: isoDate(first), until: today };
+  const now = new Date().toISOString();
   const top = async (by) =>
-    (await query('aggregate', { ...range, by, limit: '8' })).map((row) => ({
+    (await query('aggregate', { ...range, until: now, by, limit: '8' })).map((row) => ({
       label: row[by] ?? '',
       visitors: row.visitors,
     }));
