@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <title>Share card</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=block"
+      href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,400;0,500;1,400&display=block"
       rel="stylesheet"
     />
     <style>
@@ -149,17 +149,17 @@
 
       .quote {
         margin-top: 48px;
-        padding: 32px 40px 32px 45px;
+        padding: 32px 40px;
         border-radius: 12px;
-        background:
-          linear-gradient(var(--strong), var(--strong)) 0 0 / 5px 100% no-repeat,
-          color-mix(in srgb, var(--strong) 4%, transparent);
+        background: color-mix(in srgb, var(--strong) 4%, transparent);
         font-size: 42px;
+        font-style: italic;
         line-height: 1.4;
         color: var(--strong);
       }
 
       .quote p + p {
+        font-style: normal;
         margin-top: 12px;
         font-size: 34px;
         color: var(--quiet);
