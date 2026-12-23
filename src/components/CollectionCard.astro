@@ -37,6 +37,15 @@ const href = isLanding
     ? launchVideoSubpagePath(item.slug)
     : item.url;
 const preview = resolvePreviewMedia(item);
+
+const ratingFullStars =
+  typeof item.rating === 'number' ? Math.floor(item.rating) : 0;
+const ratingHasHalf =
+  typeof item.rating === 'number' ? item.rating % 1 !== 0 : false;
+const ratingEmptyStars =
+  typeof item.rating === 'number'
+    ? 5 - ratingFullStars - (ratingHasHalf ? 1 : 0)
+    : 0;
 ---
 
 <li
@@ -113,8 +122,13 @@ const preview = resolvePreviewMedia(item);
       {
         item.rating ? (
           <p class="collection-card__rating" aria-label={`${item.rating} out of 5`}>
-            {'★'.repeat(item.rating)}
-            <span class="opacity-30">{'★'.repeat(5 - item.rating)}</span>
+            {'★'.repeat(ratingFullStars)}
+            {ratingHasHalf ? (
+              <span class="collection-card__rating-half" aria-hidden="true">★</span>
+            ) : null}
+            {ratingEmptyStars > 0 ? (
+              <span class="opacity-30">{'★'.repeat(ratingEmptyStars)}</span>
+            ) : null}
           </p>
         ) : null
       }

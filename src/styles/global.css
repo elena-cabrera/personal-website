@@ -354,6 +354,14 @@ html {
   line-height: 1;
 }
 
+.collection-card__rating-half {
+  display: inline-block;
+  position: relative;
+  width: 0.55em;
+  overflow: hidden;
+  vertical-align: baseline;
+}
+
 .dark .collection-card__rating {
   color: #71717a;
 }
