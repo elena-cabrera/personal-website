@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { books } from '../src/data/collections/books.ts';
 import { landingManifest } from '../src/data/collections/landings.manifest.ts';
 import { launchVideoManifest } from '../src/data/collections/launch-videos.manifest.ts';
 import { isLandingStyleTag } from '../src/data/collections/style-tags.ts';
@@ -135,8 +136,48 @@ function buildLaunchVideosSection() {
   return lines;
 }
 
+function bookStatus(entry) {
+  return entry.status ?? 'read';
+}
+
+function buildBooksSection() {
+  const lines = [
+    '# Books',
+    '',
+    'Elena’s Goodreads books on /collections. Rated reads and want-to-read shelf entries.',
+    '',
+    `Site: ${SITE}`,
+    `Collections (read): ${SITE}/collections?type=book&status=read`,
+    `Collections (want to read): ${SITE}/collections?type=book&status=to-read`,
+    '',
+  ];
+
+  for (const entry of books) {
+    const status = bookStatus(entry);
+    const tags = (entry.tags ?? []).join(', ');
+
+    lines.push(`## ${entry.title}`);
+    lines.push(`- URL: ${entry.url}`);
+    if (entry.author) lines.push(`- Author: ${entry.author}`);
+    if (entry.year) lines.push(`- Year: ${entry.year}`);
+    lines.push(`- Status: ${status}`);
+    if (typeof entry.rating === 'number') lines.push(`- Rating: ${entry.rating}`);
+    if (tags) lines.push(`- Tags: ${tags}`);
+    if (entry.note) lines.push(`- Note: ${entry.note}`);
+    lines.push('');
+  }
+
+  return lines;
+}
+
 function buildLlmsTxt() {
-  return `${[...buildLandingsSection(), ...buildLaunchVideosSection()].join('\n').trim()}\n`;
+  return `${[
+    ...buildLandingsSection(),
+    ...buildLaunchVideosSection(),
+    ...buildBooksSection(),
+  ]
+    .join('\n')
+    .trim()}\n`;
 }
 
 const content = buildLlmsTxt();

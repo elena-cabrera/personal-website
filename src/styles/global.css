@@ -133,7 +133,7 @@ html {
 }
 
 .collections-row__label {
-  flex: 0 0 3.5rem;
+  flex: 0 0 4rem;
   margin-top: 0.28rem;
   font-size: 0.75rem;
   font-weight: 400;
@@ -364,6 +364,27 @@ html {
 
 .dark .collection-card__rating {
   color: #71717a;
+}
+
+.collection-card__status {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: #a1a1aa;
+  line-height: 1;
+}
+
+.dark .collection-card__status {
+  color: #71717a;
+}
+
+.collection-card--to-read {
+  opacity: 0.88;
+}
+
+.collection-card--to-read .collection-card__cover {
+  filter: saturate(0.85);
 }
 
 .collection-card__tags {

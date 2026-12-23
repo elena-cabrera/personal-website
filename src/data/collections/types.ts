@@ -57,6 +57,8 @@ export type LaunchVideoBuildNotes = {
   references?: LaunchVideoReferenceLink[];
 };
 
+export type BookReadingStatus = 'read' | 'to-read';
+
 export type CollectionItem = {
   id: string;
   type: CollectionType;
@@ -67,6 +69,8 @@ export type CollectionItem = {
   author?: string;
   /** Goodreads rating; whole or half stars (e.g. 3.5, 4.5) */
   rating?: number;
+  /** Books only: shelf status. Defaults to `read` when omitted. */
+  status?: BookReadingStatus;
   year?: number;
   note?: string;
   cover?: string;

@@ -1,5 +1,9 @@
 ---
-import { faviconUrl, resolvePreviewMedia } from '../data/collections';
+import {
+  bookReadingStatus,
+  faviconUrl,
+  resolvePreviewMedia,
+} from '../data/collections';
 import type { CollectionItem } from '../data/collections';
 import {
   isLandingItem,
@@ -28,6 +32,8 @@ const search = [
   .toLowerCase();
 
 const isBook = item.type === 'book';
+const readingStatus = isBook ? bookReadingStatus(item) : undefined;
+const isWantToRead = readingStatus === 'to-read';
 const isLanding = isLandingItem(item);
 const isLaunchVideo = isLaunchVideoItem(item);
 const isInternal = isLanding || isLaunchVideo;
@@ -49,9 +55,13 @@ const ratingEmptyStars =
 ---
 
 <li
-  class="collection-card group rounded-lg p-2 -m-2 hover:bg-gray-100 dark:hover:bg-zinc-900 transition-colors duration-200"
+  class:list={[
+    'collection-card group rounded-lg p-2 -m-2 hover:bg-gray-100 dark:hover:bg-zinc-900 transition-colors duration-200',
+    isWantToRead && 'collection-card--to-read',
+  ]}
   data-collection-item
   data-type={item.type}
+  data-status={readingStatus}
   data-tags={item.tags.join(' ')}
   data-search={search}
   data-preview-mode={preview.mode}
@@ -120,7 +130,9 @@ const ratingEmptyStars =
         ) : null
       }
       {
-        item.rating ? (
+        isWantToRead ? (
+          <p class="collection-card__status">want to read</p>
+        ) : item.rating ? (
           <p class="collection-card__rating" aria-label={`${item.rating} out of 5`}>
             {'★'.repeat(ratingFullStars)}
             {ratingHasHalf ? (
