@@ -29,17 +29,17 @@
 }
 
 .post__body .download__button:focus-visible,
-.mirror__icon:focus-visible {
+.desk__icon:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-/* Mirror: a corner of the screen with the app in its menu bar. */
+/* A corner of the screen, with the app in its menu bar. */
 .post__body .mirror {
   margin-block: 1.75rem;
 }
 
-.mirror__screen {
+.desk {
   position: relative;
   height: 17.5rem;
   overflow: hidden;
@@ -48,12 +48,12 @@
   color: #171717;
 }
 
-.dark .mirror__screen {
+.dark .desk {
   background: linear-gradient(160deg, #2b3140, #1b1f2a);
   color: #ededed;
 }
 
-.mirror__bar {
+.desk__bar {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -64,11 +64,11 @@
   font-size: 0.8125rem;
 }
 
-.dark .mirror__bar {
+.dark .desk__bar {
   background: rgb(0 0 0 / 0.25);
 }
 
-.mirror__bar .note {
+.desk__bar .note {
   font-size: 1.3rem;
   color: inherit;
   opacity: 0.7;
@@ -80,13 +80,13 @@
   opacity: 0;
 }
 
-.mirror__clock {
+.desk__clock {
   min-width: 2.6rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-.mirror__icon {
+.desk__icon {
   display: grid;
   place-items: center;
   width: 1.9rem;
@@ -96,7 +96,7 @@
   transition: background-color 120ms ease;
 }
 
-.mirror__icon svg {
+.desk__icon svg {
   width: 1.05rem;
   height: 1.05rem;
   fill: none;
@@ -106,11 +106,11 @@
   stroke-linejoin: round;
 }
 
-.mirror[data-state='open'] .mirror__icon {
+.mirror[data-state='open'] .desk__icon {
   background: rgb(0 0 0 / 0.12);
 }
 
-.dark .mirror[data-state='open'] .mirror__icon {
+.dark .mirror[data-state='open'] .desk__icon {
   background: rgb(255 255 255 / 0.18);
 }
 
@@ -276,4 +276,314 @@
 
 .places figcaption {
   margin-top: 0.6rem;
+}
+
+/* Jaid: a menu bar whose extra icons slide in from behind the arrow. */
+.post__body .jaid {
+  margin-block: 1.75rem;
+}
+
+.jaid .desk {
+  height: 9rem;
+}
+
+.jaid .desk__bar {
+  gap: 0.35rem;
+}
+
+.jaid .desk__bar svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jaid .desk__icon svg {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.jaid:not([data-show='none']) .desk__icon svg {
+  transform: rotate(180deg);
+}
+
+.jaid__tuck {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-columns 260ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 180ms ease;
+}
+
+.jaid__tuck > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.jaid:is([data-show='hidden'], [data-show='all']) .jaid__tuck:not(.jaid__tuck--always),
+.jaid[data-show='all'] .jaid__tuck {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.jaid__line {
+  flex-shrink: 0;
+  height: 0.9rem;
+  border-left: 1.5px solid currentColor;
+  opacity: 0.45;
+}
+
+.jaid__line--dotted {
+  margin-right: 0.3rem;
+  border-left-style: dotted;
+}
+
+.jaid .note {
+  position: absolute;
+  top: 2.6rem;
+  right: 3.5rem;
+  font-size: 1.3rem;
+  color: inherit;
+  opacity: 0.7;
+  transform: rotate(-3deg);
+  transition: opacity 160ms ease;
+}
+
+.jaid[data-tried] .note {
+  opacity: 0;
+}
+
+/* Hyperpad: a trackpad with a small screen in the middle. */
+.post__body .hyperpad {
+  margin-block: 1.75rem;
+}
+
+.hyperpad__pad {
+  display: grid;
+  grid-template: 'brightness desktop play' 3rem 'brightness screen volume' 1fr / 3rem 1fr 3rem;
+  gap: 0.6rem;
+  height: 19rem;
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.1rem;
+}
+
+.hyperpad__zone {
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--strong) 5%, transparent);
+  color: var(--quiet);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.hyperpad__zone:is(:hover, :active) {
+  background: color-mix(in srgb, var(--strong) 10%, transparent);
+  color: var(--strong);
+}
+
+.hyperpad__zone:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hyperpad__zone svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hyperpad__zone--brightness {
+  cursor: ns-resize;
+  grid-area: brightness;
+}
+
+.hyperpad__zone--desktop {
+  cursor: ew-resize;
+  grid-area: desktop;
+  touch-action: pan-y;
+}
+
+.hyperpad__zone--play {
+  grid-area: play;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hyperpad__zone--play:active svg {
+  transform: scale(0.92);
+}
+
+.hyperpad__zone--volume {
+  cursor: ns-resize;
+  grid-area: volume;
+}
+
+.hyperpad__screen {
+  position: relative;
+  grid-area: screen;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: #000;
+}
+
+.hyperpad__desktops {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  opacity: calc(0.35 + var(--brightness) * 0.65);
+  transform: translateX(calc(var(--desktop) * -100% / 3));
+  transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hyperpad__desktops span {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(160deg, #dfe4ee, #aebad2);
+}
+
+.hyperpad__desktops span:nth-child(2) {
+  background: linear-gradient(160deg, #f1e6d6, #d9b99a);
+}
+
+.hyperpad__desktops span:nth-child(3) {
+  background: linear-gradient(160deg, #dcebe2, #9dc3b1);
+}
+
+/* A window on each desktop, never in the same place. */
+.hyperpad__desktops span::before {
+  position: absolute;
+  inset: 18% 34% 30% 14%;
+  border-radius: 0.4rem;
+  background: rgb(255 255 255 / 0.7);
+  content: '';
+}
+
+.hyperpad__desktops span:nth-child(2)::before {
+  inset: 14% 14% 34% 38%;
+}
+
+.hyperpad__desktops span:nth-child(3)::before {
+  inset: 26% 24% 22% 24%;
+}
+
+.hyperpad__music {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 0.8rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 2.4rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.75);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.hyperpad[data-playing='true'] .hyperpad__music {
+  opacity: 1;
+}
+
+.hyperpad__music i {
+  width: 3px;
+  height: calc(20% + var(--volume) * 80%);
+  border-radius: 2px;
+  background: #3a3a3d;
+  transform: scaleY(0.6);
+  transform-origin: bottom;
+}
+
+.hyperpad__hud {
+  position: absolute;
+  top: 50%;
+  right: 0.9rem;
+  width: 0.9rem;
+  height: 7rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.75);
+  box-shadow: 0 0.3rem 1rem -0.3rem rgb(0 0 0 / 0.35);
+  opacity: 0;
+  translate: 0 -50%;
+  transition: opacity 220ms ease;
+}
+
+.hyperpad[data-hud] .hyperpad__hud {
+  opacity: 1;
+}
+
+.hyperpad[data-hud='brightness'] .hyperpad__hud {
+  right: auto;
+  left: 0.9rem;
+}
+
+.hyperpad__hud i {
+  position: absolute;
+  inset: 0;
+  background: #3a3a3d;
+  transform: scaleY(var(--volume));
+  transform-origin: bottom;
+}
+
+.hyperpad[data-hud='brightness'] .hyperpad__hud i {
+  transform: scaleY(var(--brightness));
+}
+
+.jaid figcaption,
+.hyperpad figcaption {
+  margin-top: 0.6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hyperpad[data-playing='true'] .hyperpad__music i {
+    animation: music 700ms ease-in-out var(--from, 0ms) infinite alternate;
+  }
+
+  .hyperpad__music i:nth-child(2) {
+    --from: -450ms;
+  }
+
+  .hyperpad__music i:nth-child(3) {
+    --from: -200ms;
+  }
+
+  .hyperpad__music i:nth-child(4) {
+    --from: -600ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jaid__tuck,
+  .jaid .desk__icon svg,
+  .hyperpad__desktops {
+    transition: none;
+  }
+}
+
+@keyframes music {
+  from {
+    transform: scaleY(0.25);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
 }

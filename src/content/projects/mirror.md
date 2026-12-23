@@ -11,13 +11,13 @@ download:
 A mirror in your menu bar. Click it before a call, check there's nothing in your teeth, and click anywhere to close it.
 
 <figure class="figure mirror" data-state="closed">
-  <div class="mirror__screen">
-    <div class="mirror__bar">
+  <div class="desk">
+    <div class="desk__bar">
       <span class="note" data-write aria-hidden="true"><span class="wipe">try it</span></span>
-      <button class="mirror__icon" type="button" aria-label="Open the mirror" aria-expanded="false">
+      <button class="desk__icon" type="button" aria-label="Open the mirror" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6.6 8.6 8M12 18v4m3-14.5L9.5 13M7 22h10" /><circle cx="12" cy="10" r="8" /></svg>
       </button>
-      <time class="mirror__clock"></time>
+      <time class="desk__clock"></time>
     </div>
     <div class="mirror__popover">
       <video muted playsinline></video>

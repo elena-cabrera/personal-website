@@ -5,11 +5,10 @@
 const root = document.querySelector('.mirror');
 
 if (root) {
-  const button = root.querySelector('.mirror__icon');
+  const button = root.querySelector('.desk__icon');
   const popover = root.querySelector('.mirror__popover');
   const video = root.querySelector('video');
   const status = root.querySelector('[role="status"]');
-  const clock = root.querySelector('.mirror__clock');
   let stream = null;
 
   const isOpen = () => root.dataset.state === 'open';
@@ -69,10 +68,4 @@ if (root) {
     if (document.hidden) close();
   });
   window.addEventListener('pagehide', close);
-
-  const tick = () => {
-    clock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  };
-  tick();
-  setInterval(tick, 10_000);
 }
