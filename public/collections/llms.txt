@@ -1087,3 +1087,818 @@ Collections: https://elenacabrera.xyz/collections?type=launch-video
   - 1:19 Infinite agent grid: One finished card zooms out to a field of agents.
 - Narrative: Customise a character agent, watch it think across apps, celebrate completion, reveal a whole team of agents. Playful SFX; no VO.
 - Palette: #F8F8F6 (bg), #000000 (ink), #2383E2 (blue frame), #F5F4F0 (beige), #D9EADD (green tag), #FDECC8 (yellow tag)
+
+# Books
+
+Elena’s Goodreads books on /collections. Rated reads and want-to-read shelf entries.
+
+Site: https://elenacabrera.xyz
+Collections (read): https://elenacabrera.xyz/collections?type=book&status=read
+Collections (want to read): https://elenacabrera.xyz/collections?type=book&status=to-read
+
+## El imperio final (Nacidos de la bruma, #1)
+- URL: https://www.goodreads.com/book/show/7183286
+- Author: Brandon Sanderson
+- Year: 2006
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## Indira (Inspectora Indira Ramos, #3)
+- URL: https://www.goodreads.com/book/show/63266154
+- Author: Santiago Díaz
+- Year: 2023
+- Status: read
+- Rating: 3.5
+- Tags: fiction
+
+## Las otras niñas (Inspectora Indira Ramos, #2)
+- URL: https://www.goodreads.com/book/show/59455555
+- Author: Santiago Díaz
+- Year: 2022
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## El buen padre (Inspectora Indira Ramos, #1)
+- URL: https://www.goodreads.com/book/show/56022281
+- Author: Santiago Díaz
+- Year: 2021
+- Status: read
+- Rating: 4.5
+- Tags: fiction
+
+## La sonrisa etrusca
+- URL: https://www.goodreads.com/book/show/65517
+- Author: José Luis Sampedro
+- Year: 1985
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## El adversario
+- URL: https://www.goodreads.com/book/show/1725953
+- Author: Emmanuel Carrère
+- Year: 2000
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## La tienda de los deseos (Calle del Crepúsculo, #1)
+- URL: https://www.goodreads.com/book/show/221971557
+- Author: Hiyoko Kurisu
+- Year: 2022
+- Status: read
+- Rating: 3
+- Tags: fiction
+
+## El líder que no tenía cargo
+- URL: https://www.goodreads.com/book/show/9836124
+- Author: Robin Sharma
+- Year: 2010
+- Status: read
+- Rating: 2
+- Tags: product
+- Note: El mensaje que transmite es bueno, diferente al discurso habitual de muchos libros de desarrollo personal que giran entorno a ascender y ganar más; este aboga por sentirse realizado. Sin embargo, la forma en la que está escrito resulta artificial y no conectas con los personajes. Le falta tener algún hilo conector.
+
+## La catedral del mar (La catedral del mar, #1)
+- URL: https://www.goodreads.com/book/show/54984
+- Author: Ildefonso Falcones
+- Year: 2006
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Hábitos atómicos
+- URL: https://www.goodreads.com/book/show/55549453
+- Author: James Clear
+- Year: 2018
+- Status: read
+- Rating: 3
+- Tags: product
+- Note: Como muchos libros de este estilo, aporta mucho valor en la primera mitad. A partir de cierto punto, empieza a repetir los mismos conceptos y se vuelve algo pesado. Podría transmitir el mismo mensaje con menos páginas. Aun así, ofrece consejos prácticos y el mensaje es valioso.
+
+## La mala costumbre
+- URL: https://www.goodreads.com/book/show/123723946
+- Author: Alana S. Portero
+- Year: 2023
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Continuous Discovery Habits: Discover Products that Create Customer Value and Business Value
+- URL: https://www.goodreads.com/book/show/58046715
+- Author: Teresa  Torres
+- Year: 2021
+- Status: read
+- Rating: 4
+- Tags: product
+
+## Los pasajeros del tren de Hankyu
+- URL: https://www.goodreads.com/book/show/227800146
+- Author: Hiro Arikawa
+- Year: 2008
+- Status: read
+- Rating: 2
+- Tags: fiction
+
+## La sombra del viento (El cementerio de los libros olvidados, #1)
+- URL: https://www.goodreads.com/book/show/184834
+- Author: Carlos Ruiz Zafón
+- Year: 2001
+- Status: read
+- Rating: 3
+- Tags: fiction
+
+## Hija de la venganza
+- URL: https://www.goodreads.com/book/show/238543483
+- Author: Michael McDowell
+- Year: 1982
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## El descontento
+- URL: https://www.goodreads.com/book/show/184213307
+- Author: Beatriz Serrano
+- Year: 2023
+- Status: read
+- Rating: 5
+- Tags: fiction
+- Note: Muy divertido. Si alguna vez has trabajado en una oficina de una empresa mediana o grande en Madrid, te vas a sentir dolorosamente reflejado en la vida y quejas de la protagonista. Es un libro corto y fácil de leer.
+
+## How to Win Friends & Influence People
+- URL: https://www.goodreads.com/book/show/4865
+- Author: Dale Carnegie
+- Year: 1936
+- Status: read
+- Rating: 2
+- Tags: product
+
+## Han cantado bingo
+- URL: https://www.goodreads.com/book/show/220320334
+- Author: Lana Corujo
+- Year: 2025
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Lluvia (Blackwater, #6)
+- URL: https://www.goodreads.com/book/show/202794928
+- Author: Michael McDowell
+- Year: 1983
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## La fortuna (Blackwater, #5)
+- URL: https://www.goodreads.com/book/show/71448863
+- Author: Michael McDowell
+- Year: 1983
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## La muy catastrófica visita al zoo
+- URL: https://www.goodreads.com/book/show/223422305
+- Author: Joël Dicker
+- Year: 2025
+- Status: read
+- Rating: 4
+- Tags: fiction
+- Note: Cuento infantil, divertido y fácil de leer. Engancha desde el principio y es bastante distinto a lo que suele escribir el autor. Ideal para leer de una sentada y pasar un buen rato.
+
+## El faro del silencio (Leire Altuna #1)
+- URL: https://www.goodreads.com/book/show/24659151
+- Author: Ibon Martín
+- Year: 2014
+- Status: read
+- Rating: 3
+- Tags: fiction
+- Note: Entretenido pero predecible. Buena opción como lectura ligera, pero no me llegó a enganchar del todo.
+
+Eso sí, su punto fuerte son las descripciones de los paisajes de la costa vasca, descrita con mucho mimo y detalle.
+
+## Cicatriz
+- URL: https://www.goodreads.com/book/show/232241635
+- Author: Ico Toledo Perdomo
+- Year: 2024
+- Status: read
+- Rating: 5
+- Tags: fiction
+- Note: Me ha encantado leerlo! Muy bonito, entretenido y fácil de leer. Probablemente estoy sesgada por la cercanía a los paisajes de La Geria que tan bien describe Ico
+
+## La guerra (Blackwater, #4)
+- URL: https://www.goodreads.com/book/show/202795194
+- Author: Michael McDowell
+- Year: 1983
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Amanecer en la cosecha (Los juegos del hambre, #0.5)
+- URL: https://www.goodreads.com/book/show/220471102
+- Author: Suzanne Collins
+- Year: 2025
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Sapiens. De animales a dioses: Una breve historia de la humanidad
+- URL: https://www.goodreads.com/book/show/23155468
+- Author: Yuval Noah Harari
+- Year: 2011
+- Status: read
+- Rating: 3
+- Tags: nonfiction
+
+## Intermezzo
+- URL: https://www.goodreads.com/book/show/208931300
+- Author: Sally Rooney
+- Year: 2024
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Rich Dad Poor Dad: What the Rich Teach Their Kids About Money—That the Poor and Middle Class Do Not!
+- URL: https://www.goodreads.com/book/show/69571
+- Author: Robert T. Kiyosaki
+- Year: 1997
+- Status: read
+- Rating: 1
+- Tags: product
+
+## La riada (Blackwater, #1)
+- URL: https://www.goodreads.com/book/show/202795132
+- Author: Michael McDowell
+- Year: 1983
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## El dique (Blackwater, #2)
+- URL: https://www.goodreads.com/book/show/202795005
+- Author: Michael McDowell
+- Year: 1983
+- Status: read
+- Rating: 3
+- Tags: fiction
+
+## La casa
+- URL: https://www.goodreads.com/book/show/63830105
+- Author: Michael McDowell
+- Year: 1983
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Un animal salvaje
+- URL: https://www.goodreads.com/book/show/204780055
+- Author: Joël Dicker
+- Year: 2024
+- Status: read
+- Rating: 5
+- Tags: fiction
+- Note: Muy entretenido! Se lee rápido, ya que los capítulos son todos muy cortos. El autor mantiene la intriga a lo largo de todo el libro, cada vez que crees haber descifrado la trama, se te descubre una pieza nueva del puzzle y cambia todo.
+
+## Los misterios de la taberna Kamogawa (Detectives culinarios Kamogawa, #1)
+- URL: https://www.goodreads.com/book/show/132057830
+- Author: Hisashi Kashiwai
+- Year: 2013
+- Status: read
+- Rating: 5
+- Tags: fiction
+- Note: Heads up! To really enjoy this book, you should have a love for Asian cuisine and a general passion for cooking or eating.
+
+This is a heartwarming and comforting read that contains a collection of short “mysteries” centered around dishes that customers of the Tamogawa Tavern miss from their past.
+
+## La nena (Elena Blanco, #3)
+- URL: https://www.goodreads.com/book/show/50273222
+- Author: Carmen Mola
+- Year: 2020
+- Status: read
+- Rating: 3
+- Tags: fiction
+
+## La red púrpura (Elena Blanco, #2)
+- URL: https://www.goodreads.com/book/show/44284989
+- Author: Carmen Mola
+- Year: 2019
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## La novia gitana (Elena Blanco, #1)
+- URL: https://www.goodreads.com/book/show/39651837
+- Author: Carmen Mola
+- Year: 2018
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## El guardián invisible (Trilogía del Baztán, #1)
+- URL: https://www.goodreads.com/book/show/17238220
+- Author: Dolores Redondo
+- Year: 2013
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## Los ritos del agua (La ciudad blanca, #2)
+- URL: https://www.goodreads.com/book/show/34505172
+- Author: Eva García Sáenz de Urturi
+- Year: 2017
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## El silencio de la ciudad blanca (La ciudad blanca, #1)
+- URL: https://www.goodreads.com/book/show/29794850
+- Author: Eva García Sáenz de Urturi
+- Year: 2016
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## 1984
+- URL: https://www.goodreads.com/book/show/61439040
+- Author: George Orwell
+- Year: 1949
+- Status: read
+- Rating: 3
+- Tags: fiction
+
+## Divergent (Divergent, #1)
+- URL: https://www.goodreads.com/book/show/13335037
+- Author: Veronica Roth
+- Year: 2011
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## The Hunger Games (The Hunger Games, #1)
+- URL: https://www.goodreads.com/book/show/2767052
+- Author: Suzanne Collins
+- Year: 2008
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## La rebelión en la granja
+- URL: https://www.goodreads.com/book/show/27127653
+- Author: George Orwell
+- Year: 1945
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## The Girl on the Train
+- URL: https://www.goodreads.com/book/show/22557272
+- Author: Paula Hawkins
+- Year: 2015
+- Status: read
+- Rating: 4
+- Tags: fiction
+
+## La verdad sobre el caso Harry Quebert
+- URL: https://www.goodreads.com/book/show/18068486
+- Author: Joël Dicker
+- Year: 2012
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## Los siete maridos de Evelyn Hugo
+- URL: https://www.goodreads.com/book/show/52061530
+- Author: Taylor Jenkins Reid
+- Year: 2017
+- Status: read
+- Rating: 5
+- Tags: fiction
+
+## The 4-Hour Workweek
+- URL: https://www.goodreads.com/book/show/368593
+- Author: Timothy Ferriss
+- Year: 2007
+- Status: read
+- Rating: 3
+- Tags: product
+
+## El hombre en busca de sentido
+- URL: https://www.goodreads.com/book/show/28319327
+- Author: Viktor E. Frankl
+- Year: 1946
+- Status: to-read
+- Tags: nonfiction
+
+## El señor llega (Los gozos y las sombras, #1)
+- URL: https://www.goodreads.com/book/show/61724
+- Author: Gonzalo Torrente Ballester
+- Year: 1957
+- Status: to-read
+- Tags: fiction
+
+## Las galletas
+- URL: https://www.goodreads.com/book/show/247134755
+- Author: Óscar Liam
+- Year: 2026
+- Status: to-read
+- Tags: fiction
+
+## Vagos y Maleantes
+- URL: https://www.goodreads.com/book/show/53441111
+- Author: Ismael Lozano Latorre
+- Year: 2020
+- Status: to-read
+- Tags: fiction
+
+## Seismil
+- URL: https://www.goodreads.com/book/show/228811149
+- Author: Laura C. Vela
+- Year: 2025
+- Status: to-read
+- Tags: fiction
+
+## El acontecimiento
+- URL: https://www.goodreads.com/book/show/466265
+- Author: Annie Ernaux
+- Year: 2000
+- Status: to-read
+- Tags: nonfiction
+
+## Made to Stick: Why Some Ideas Survive and Others Die
+- URL: https://www.goodreads.com/book/show/69242
+- Author: Chip Heath
+- Year: 2006
+- Status: to-read
+- Tags: product
+
+## The Elements of Style
+- URL: https://www.goodreads.com/book/show/33514
+- Author: William Strunk Jr.
+- Year: 1918
+- Status: to-read
+- Tags: nonfiction
+
+## Obviously Awesome: How to Nail Product Positioning so Customers Get It, Buy It, Love It
+- URL: https://www.goodreads.com/book/show/45166937
+- Author: April Dunford
+- Year: 2019
+- Status: to-read
+- Tags: product
+
+## Purple Cow: Transform Your Business by Being Remarkable
+- URL: https://www.goodreads.com/book/show/641604
+- Author: Seth Godin
+- Year: 2003
+- Status: to-read
+- Tags: product
+
+## Attention Factory: The Story of TikTok & China’s ByteDance
+- URL: https://www.goodreads.com/book/show/55666294
+- Author: Matthew Brennan
+- Year: 2020
+- Status: to-read
+- Tags: product
+
+## The Growth Handbook
+- URL: https://www.goodreads.com/book/show/40675341
+- Author: Des Traynor
+- Year: 2018
+- Status: to-read
+- Tags: product
+
+## The Mom Test: How to talk to customers & learn if your business is a good idea when everyone is lying to you
+- URL: https://www.goodreads.com/book/show/18529000
+- Author: Rob Fitzpatrick
+- Year: 2013
+- Status: to-read
+- Tags: product
+
+## The Design of Everyday Things
+- URL: https://www.goodreads.com/book/show/840
+- Author: Donald A. Norman
+- Year: 1988
+- Status: to-read
+- Tags: product
+
+## Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability (Voices That Matter)
+- URL: https://www.goodreads.com/book/show/18197267
+- Author: Steve Krug
+- Year: 2000
+- Status: to-read
+- Tags: product
+
+## Trono de cristal (Trono de cristal, #1)
+- URL: https://www.goodreads.com/book/show/16080337
+- Author: Sarah J. Maas
+- Year: 2012
+- Status: to-read
+- Tags: fiction
+
+## The Almanack of Naval Ravikant: A Guide to Wealth and Happiness
+- URL: https://www.goodreads.com/book/show/54898389
+- Author: Eric Jorgenson
+- Year: 2020
+- Status: to-read
+- Tags: product
+
+## El peligro de estar cuerda
+- URL: https://www.goodreads.com/book/show/60293672
+- Author: Rosa Montero
+- Year: 2022
+- Status: to-read
+- Tags: nonfiction
+
+## Carcoma
+- URL: https://www.goodreads.com/book/show/59520392
+- Author: Layla Martínez
+- Year: 2021
+- Status: to-read
+- Tags: fiction
+
+## Comerás flores
+- URL: https://www.goodreads.com/book/show/238448115
+- Author: Lucía Solla Sobral
+- Year: 2025
+- Status: to-read
+- Tags: fiction
+
+## Vamos a comprar un poeta
+- URL: https://www.goodreads.com/book/show/231787969
+- Author: Afonso Cruz
+- Year: 2016
+- Status: to-read
+- Tags: fiction
+
+## Dorayaki
+- URL: https://www.goodreads.com/book/show/205636254
+- Author: Durian Sukegawa
+- Year: 2013
+- Status: to-read
+- Tags: fiction
+
+## Crossing the Chasm: Marketing and Selling High-Tech Products to Mainstream Customers
+- URL: https://www.goodreads.com/book/show/61329
+- Author: Geoffrey A. Moore
+- Year: 2002
+- Status: to-read
+- Tags: product
+
+## Sin noticias de Gurb
+- URL: https://www.goodreads.com/book/show/192364
+- Author: Eduardo Mendoza
+- Year: 1990
+- Status: to-read
+- Tags: fiction
+
+## La paciente silenciosa
+- URL: https://www.goodreads.com/book/show/52619546
+- Author: Alex Michaelides
+- Year: 2019
+- Status: to-read
+- Tags: fiction
+
+## Donde estremece el viento
+- URL: https://www.goodreads.com/book/show/46003864
+- Author: Ico Toledo
+- Status: to-read
+- Tags: fiction
+
+## El cuarto mono (4MK Thriller, #1)
+- URL: https://www.goodreads.com/book/show/41484859
+- Author: J.D. Barker
+- Year: 2017
+- Status: to-read
+- Tags: fiction
+
+## Las cabras
+- URL: https://www.goodreads.com/book/show/238738005
+- Author: Pilar Asuero
+- Year: 2025
+- Status: to-read
+- Tags: fiction
+
+## Lily y el pulpo
+- URL: https://www.goodreads.com/book/show/41043456
+- Author: Steven Rowley
+- Year: 2016
+- Status: to-read
+- Tags: fiction
+
+## Elantris (Elantris, #1)
+- URL: https://www.goodreads.com/book/show/68427
+- Author: Brandon Sanderson
+- Year: 2005
+- Status: to-read
+- Tags: fiction
+
+## The Personal MBA: Master the Art of Business
+- URL: https://www.goodreads.com/book/show/9512985
+- Author: Josh Kaufman
+- Year: 2010
+- Status: to-read
+- Tags: product
+
+## Inspired: How to Create Tech Products Customers Love
+- URL: https://www.goodreads.com/book/show/35249663
+- Author: Marty Cagan
+- Year: 2008
+- Status: to-read
+- Tags: product
+
+## Creativity, Inc.: Overcoming the Unseen Forces That Stand in the Way of True Inspiration
+- URL: https://www.goodreads.com/book/show/18077903
+- Author: Ed Catmull
+- Year: 2014
+- Status: to-read
+- Tags: product
+
+## Apegos feroces
+- URL: https://www.goodreads.com/book/show/37541805
+- Author: Vivian Gornick
+- Year: 1987
+- Status: to-read
+- Tags: nonfiction
+
+## Momentos estelares de la humanidad: Catorce miniaturas históricas
+- URL: https://www.goodreads.com/book/show/65105
+- Author: Stefan Zweig
+- Year: 1927
+- Status: to-read
+- Tags: nonfiction
+
+## The House on Mango Street
+- URL: https://www.goodreads.com/book/show/139253
+- Author: Sandra Cisneros
+- Year: 1984
+- Status: to-read
+- Tags: fiction
+
+## Ejércitos de juventud
+- URL: https://www.goodreads.com/book/show/238737988
+- Author: Pablo Ribot
+- Year: 2025
+- Status: to-read
+- Tags: fiction
+
+## Red Rising (Red Rising Saga, #1)
+- URL: https://www.goodreads.com/book/show/15839976
+- Author: Pierce Brown
+- Year: 2014
+- Status: to-read
+- Tags: fiction
+
+## Never Split the Difference: Negotiating as if Your Life Depended on It
+- URL: https://www.goodreads.com/book/show/123857637
+- Author: Chris Voss
+- Year: 2016
+- Status: to-read
+- Tags: product
+
+## Sprint: How to Solve Big Problems and Test New Ideas in Just Five Days
+- URL: https://www.goodreads.com/book/show/25814544
+- Author: Jake Knapp
+- Year: 2016
+- Status: to-read
+- Tags: product
+
+## The Lean Product Playbook: How to Innovate with Minimum Viable Products and Rapid Customer Feedback
+- URL: https://www.goodreads.com/book/show/25374501
+- Author: Dan Olsen
+- Year: 2015
+- Status: to-read
+- Tags: product
+
+## Rework
+- URL: https://www.goodreads.com/book/show/6732019
+- Author: Jason Fried
+- Year: 2010
+- Status: to-read
+- Tags: product
+
+## Start with Why: How Great Leaders Inspire Everyone to Take Action
+- URL: https://www.goodreads.com/book/show/7108725
+- Author: Simon Sinek
+- Year: 2009
+- Status: to-read
+- Tags: product
+
+## Click: How to Make What People Want
+- URL: https://www.goodreads.com/book/show/214151403
+- Author: Jake Knapp
+- Year: 2025
+- Status: to-read
+- Tags: product
+
+## Thinking, Fast and Slow
+- URL: https://www.goodreads.com/book/show/11468377
+- Author: Daniel Kahneman
+- Year: 2011
+- Status: to-read
+- Tags: nonfiction
+
+## Babel
+- URL: https://www.goodreads.com/book/show/57945316
+- Author: R.F. Kuang
+- Year: 2022
+- Status: to-read
+- Tags: fiction
+
+## Amor y pan
+- URL: https://www.goodreads.com/book/show/63893223
+- Author: Paula Melchor
+- Year: 2022
+- Status: to-read
+- Tags: fiction
+
+## Cleopatra: A Life
+- URL: https://www.goodreads.com/book/show/7968243
+- Author: Stacy Schiff
+- Year: 2010
+- Status: to-read
+- Tags: nonfiction
+
+## Panza de burro
+- URL: https://www.goodreads.com/book/show/53412888
+- Author: Andrea Abreu López
+- Year: 2020
+- Status: to-read
+- Tags: fiction
+
+## Shape Up: Stop Running in Circles and Ship Work that Matters
+- URL: https://www.goodreads.com/book/show/50776459
+- Author: Ryan Singer
+- Year: 2019
+- Status: to-read
+- Tags: product
+
+## Zero to One: Notes on Startups, or How to Build the Future
+- URL: https://www.goodreads.com/book/show/18050143
+- Author: Peter Thiel
+- Year: 2014
+- Status: to-read
+- Tags: product
+
+## Hooked: How to Build Habit-Forming Products
+- URL: https://www.goodreads.com/book/show/22668729
+- Author: Nir  Eyal
+- Year: 2013
+- Status: to-read
+- Tags: product
+
+## Al sur de la frontera, al oeste del sol
+- URL: https://www.goodreads.com/book/show/45299
+- Author: Haruki Murakami
+- Year: 1992
+- Status: to-read
+- Tags: fiction
+
+## Reina roja (Antonia Scott, #1)
+- URL: https://www.goodreads.com/book/show/41743264
+- Author: Juan Gómez-Jurado
+- Year: 2018
+- Status: to-read
+- Tags: fiction
+
+## $100M Leads: How to Get Strangers To Want To Buy Your Stuff (Acquisition.com $100M Series)
+- URL: https://www.goodreads.com/book/show/196239284
+- Author: Alex Hormozi
+- Year: 2023
+- Status: to-read
+- Tags: product
+
+## Million Dollar Weekend: The Surprisingly Simple Way to Launch a 7-Figure Business in 48 Hours
+- URL: https://www.goodreads.com/book/show/145624504
+- Author: Noah Kagan
+- Year: 2024
+- Status: to-read
+- Tags: product
+
+## The Poppy War (The Poppy War, #1)
+- URL: https://www.goodreads.com/book/show/35068705
+- Author: R.F. Kuang
+- Year: 2018
+- Status: to-read
+- Tags: fiction
+
+## Good Energy: The Surprising Connection Between Metabolism and Limitless Health
+- URL: https://www.goodreads.com/book/show/196848596
+- Author: Casey Means
+- Year: 2024
+- Status: to-read
+- Tags: nonfiction
+
+## Deep Work: Rules for Focused Success in a Distracted World
+- URL: https://www.goodreads.com/book/show/25744928
+- Author: Cal Newport
+- Year: 2016
+- Status: to-read
+- Tags: product
+
+## Steve Jobs
+- URL: https://www.goodreads.com/book/show/11084145
+- Author: Walter Isaacson
+- Year: 2011
+- Status: to-read
+- Tags: nonfiction

@@ -9,6 +9,8 @@ const emptyEl = root.querySelector('[data-collections-empty]');
 const items = [...root.querySelectorAll('[data-collection-item]')];
 const typeButtons = [...root.querySelectorAll('[data-type-filter]')];
 const tagButtons = [...root.querySelectorAll('[data-tag-filter]')];
+const statusButtons = [...root.querySelectorAll('[data-status-filter]')];
+const statusRow = root.querySelector('[data-status-filter-row]');
 
 const TYPE_VALUES = new Set([
   'tool',
@@ -19,16 +21,22 @@ const TYPE_VALUES = new Set([
   'personal',
 ]);
 
+const STATUS_VALUES = new Set(['all', 'read', 'to-read']);
+
 function parseState() {
   const params = new URLSearchParams(window.location.search);
   const typeParam = params.get('type') ?? 'all';
   const type = typeParam === 'all' || TYPE_VALUES.has(typeParam) ? typeParam : 'all';
   const tags = params.getAll('tag').filter(Boolean);
+  const statusParam = params.get('status') ?? 'all';
+  const status =
+    type === 'book' && STATUS_VALUES.has(statusParam) ? statusParam : 'all';
 
   return {
     q: params.get('q') ?? '',
     type,
     tags,
+    status,
   };
 }
 
@@ -37,6 +45,9 @@ function writeState(state) {
   if (state.q) params.set('q', state.q);
   if (state.type !== 'all') params.set('type', state.type);
   for (const tag of state.tags) params.append('tag', tag);
+  if (state.type === 'book' && state.status !== 'all') {
+    params.set('status', state.status);
+  }
   const qs = params.toString();
   const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
   window.history.replaceState(state, '', url);
@@ -57,6 +68,14 @@ function tagsForType(type) {
 
 function matches(el, state) {
   if (state.type !== 'all' && el.dataset.type !== state.type) return false;
+
+  if (
+    state.type === 'book' &&
+    state.status !== 'all' &&
+    (el.dataset.status ?? 'read') !== state.status
+  ) {
+    return false;
+  }
 
   if (state.tags.length > 0) {
     const tags = itemTags(el);
@@ -92,6 +111,16 @@ function syncButtons(state) {
   if (styleRow instanceof HTMLElement) {
     const styleButtons = [...styleRow.querySelectorAll('[data-tag-filter]')];
     styleRow.hidden = styleButtons.length === 0 || styleButtons.every((btn) => btn.hidden);
+  }
+
+  if (statusRow instanceof HTMLElement) {
+    statusRow.hidden = state.type !== 'book';
+  }
+  for (const button of statusButtons) {
+    const value = button.dataset.statusFilter ?? 'all';
+    const on = state.status === value;
+    button.classList.toggle('is-active', on);
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
 }
 
@@ -134,6 +163,7 @@ for (const button of typeButtons) {
       ...state,
       type: nextType,
       tags: state.tags.filter((tag) => available.has(tag)),
+      status: nextType === 'book' ? state.status : 'all',
     };
     writeState(state);
     apply(state);
@@ -148,6 +178,15 @@ for (const button of tagButtons) {
       ? state.tags.filter((value) => value !== tag)
       : [...state.tags, tag];
     state = { ...state, tags };
+    writeState(state);
+    apply(state);
+  });
+}
+
+for (const button of statusButtons) {
+  button.addEventListener('click', () => {
+    const nextStatus = button.dataset.statusFilter ?? 'all';
+    state = { ...state, status: nextStatus };
     writeState(state);
     apply(state);
   });

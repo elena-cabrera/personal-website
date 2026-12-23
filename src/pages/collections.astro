@@ -62,6 +62,31 @@ const typeCounts = Object.fromEntries(
         </div>
       </div>
 
+      <div class="collections-row" data-status-filter-row hidden>
+        <span class="collections-row__label">estado</span>
+        <div class="collections-chips" role="group" aria-label="Filter by reading status">
+          <button
+            type="button"
+            class="collections-chip is-active"
+            data-status-filter="all"
+            aria-pressed="true"
+          >
+            all
+          </button>
+          <button type="button" class="collections-chip" data-status-filter="read" aria-pressed="false">
+            read
+          </button>
+          <button
+            type="button"
+            class="collections-chip"
+            data-status-filter="to-read"
+            aria-pressed="false"
+          >
+            want to read
+          </button>
+        </div>
+      </div>
+
       <div class="collections-row">
         <span class="collections-row__label">tags</span>
         <div class="collections-chips collections-chips--wrap" role="group" aria-label="Filter by tag">

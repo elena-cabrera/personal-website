@@ -14,9 +14,16 @@ import {
   partitionCollectionTags,
 } from './style-tags';
 import { tools } from './tools';
-import type { CollectionItem, CollectionType, LandingItem, LaunchVideoItem } from './types';
+import type {
+  BookReadingStatus,
+  CollectionItem,
+  CollectionType,
+  LandingItem,
+  LaunchVideoItem,
+} from './types';
 
 export type {
+  BookReadingStatus,
   CollectionItem,
   CollectionType,
   LandingItem,
@@ -30,6 +37,10 @@ export type {
   LaunchVideoTimelineBeat,
 } from './types';
 export { collectionTypes } from './types';
+
+export function bookReadingStatus(item: CollectionItem): BookReadingStatus {
+  return item.status ?? 'read';
+}
 export { getLandingBySlug, isLandingItem, landings, landingSubpagePath };
 export {
   getLaunchVideoBySlug,
