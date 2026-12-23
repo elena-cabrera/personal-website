@@ -173,3 +173,107 @@
     transform: none;
   }
 }
+
+/* A command to paste in the terminal. */
+.command {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+.command code {
+  flex: 1;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.command button {
+  color: var(--quiet);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.command button:hover {
+  color: var(--strong);
+}
+
+.command button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Saved list: a search box over a few places. */
+.post__body .places {
+  margin-block: 1.75rem;
+}
+
+.places__card {
+  /* Room for all six, so the page doesn't jump while typing. */
+  min-height: 24.125rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.places__search {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--strong);
+  outline: none;
+}
+
+/* Anything smaller makes iPhones zoom in on focus. */
+@media (pointer: coarse) {
+  .places__search {
+    font-size: 1rem;
+  }
+}
+
+.places__search::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+.places__card:has(:focus-visible) {
+  border-color: var(--ink);
+}
+
+.post__body .places__list {
+  gap: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+}
+
+.places__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  padding: 0.35rem 1rem;
+}
+
+.places__list li[hidden] {
+  display: none;
+}
+
+.places__list span:first-child {
+  color: var(--strong);
+}
+
+.places__list span:nth-child(2) {
+  grid-area: 2 / 1 / auto / -1;
+}
+
+.places__list span:nth-child(3) {
+  text-align: right;
+}
+
+.places figcaption {
+  margin-top: 0.6rem;
+}
