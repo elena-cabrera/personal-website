@@ -142,6 +142,5 @@ function buildLlmsTxt() {
 const content = buildLlmsTxt();
 const root = path.resolve('public');
 await mkdir(path.join(root, 'collections'), { recursive: true });
-await writeFile(path.join(root, 'llms.txt'), content);
 await writeFile(path.join(root, 'collections', 'llms.txt'), content);
-console.log('Wrote public/llms.txt and public/collections/llms.txt');
+console.log('Wrote public/collections/llms.txt');
