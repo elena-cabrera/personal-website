@@ -214,9 +214,8 @@ details[open] .row__plus {
 
 .row__more a {
   color: var(--strong);
-  text-decoration: underline;
-  text-decoration-color: var(--rule);
-  text-underline-offset: 0.2em;
+  text-decoration: underline dotted var(--dots);
+  text-underline-offset: 3px;
   transition: text-decoration-color 160ms ease;
 }
 

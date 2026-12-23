@@ -1036,6 +1036,7 @@ html {
   --strong: #171717;
   --quiet: #7d7d80;
   --rule: #e4e4e7;
+  --dots: #c9c9ce;
   --ink: #5b6785;
 }
 
@@ -1044,6 +1045,7 @@ html {
   --strong: #ededed;
   --quiet: #8a8a8f;
   --rule: #2a2a2f;
+  --dots: #55555c;
   --ink: #a3adc4;
 }
 
