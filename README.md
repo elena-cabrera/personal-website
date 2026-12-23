@@ -21,7 +21,6 @@ npm run preview  # preview production build
 ```
 /
 ├── public/                      # Static assets (copied as-is)
-│   ├── CNAME
 │   ├── assets/images/…          # Profile, work, blog shared images
 │   └── blog/posts/{slug}/images # Post-specific images
 ├── src/
@@ -34,7 +33,7 @@ npm run preview  # preview production build
 │   │   └── blog/posts/[slug].astro
 │   ├── scripts/                 # Client JS (handwriting, collections)
 │   └── styles/                  # global.css, home.css
-└── .github/workflows/deploy.yml # GitHub Pages
+└── vercel.json                  # Keeps /collections out of search engines
 ```
 
 ## How to Add a New Blog Post
@@ -104,6 +103,6 @@ A project without a site of its own gets a page at `/projects/{slug}/`: add `src
 
 ## Deploy
 
-Pushes to `main` build and deploy to GitHub Pages via Actions.
+Vercel builds and deploys every push to `main`, and gives each pull request its own preview.
 
-In the repo **Settings → Pages**, set Source to **GitHub Actions**.
+`/collections` is unlisted like `/analytics`: `vercel.json` tells search engines to skip it, and it stays out of the sitemap.
