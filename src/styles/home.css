@@ -367,15 +367,6 @@ details[open] .row__plus {
   border-radius: 3px;
 }
 
-/* Handwritten bits */
-.note--new {
-  flex-shrink: 0;
-  align-self: center;
-  margin: -0.4rem 0 -0.2rem -0.5rem;
-  font-size: 1.3rem;
-  transform: rotate(-4deg);
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .socials a:hover {
     transform: rotate(12deg);

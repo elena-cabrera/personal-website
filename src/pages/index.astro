@@ -35,7 +35,6 @@ const jobs = [
   },
 ];
 
-// `isNew` pins the handwritten "new" to a project: move it along with each launch.
 // `shots` fan out beside the row on hover; the first one lies on top.
 const projects = [
   {
@@ -44,7 +43,6 @@ const projects = [
     logo: GuaranaMark,
     url: 'https://guarana.elenacabrera.xyz',
     shots: [{ src: '/assets/images/projects/guarana-panel.webp', width: 480, height: 755 }],
-    isNew: true,
   },
   {
     name: 'mirror',
@@ -52,7 +50,6 @@ const projects = [
     logo: '/assets/images/projects/mirror.svg',
     url: '/projects/mirror/',
     shots: [{ src: '/assets/images/projects/mirror-panel.webp', width: 480, height: 330 }],
-    isNew: true,
   },
   {
     name: 'jaid',
@@ -60,7 +57,6 @@ const projects = [
     logo: '/assets/images/projects/jaid.svg',
     url: '/projects/jaid/',
     shots: [{ src: '/assets/images/projects/jaid-panel.webp', width: 480, height: 200 }],
-    isNew: true,
   },
   {
     name: 'hyperpad',
@@ -68,7 +64,6 @@ const projects = [
     logo: '/assets/images/projects/hyperpad.svg',
     url: '/projects/hyperpad/',
     shots: [{ src: '/assets/images/projects/hyperpad-panel.webp', width: 480, height: 330 }],
-    isNew: true,
   },
   {
     name: 'google-maps-saved-list',
@@ -76,7 +71,6 @@ const projects = [
     logo: '/assets/images/projects/google-maps-saved-list.svg',
     url: '/projects/google-maps-saved-list/',
     shots: [{ src: '/assets/images/projects/google-maps-saved-list-panel.webp', width: 480, height: 400 }],
-    isNew: true,
   },
   {
     name: 'semafor',
@@ -195,11 +189,6 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                 <span class="row__main">
                   <span class="row__name">{project.name}</span><span class="row__comma">, </span><span class="row__note">{project.note}</span>
                 </span>
-                {project.isNew && (
-                  <span class="note note--new" data-write>
-                    <span class="wipe">new</span>
-                  </span>
-                )}
                 <span class:list={['fan', `fan--${project.shots.length}`]} aria-hidden="true">
                   {project.shots.map((shot) => (
                     <img {...shot} alt="" loading="lazy" decoding="async" />
@@ -232,7 +221,6 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   </main>
 
   <script>
-    import '../scripts/handwriting.js';
     import '../scripts/portrait.js';
 
     // semafor's bands slide in and guarana's eye blinks on load; pointing at the row plays it again.
