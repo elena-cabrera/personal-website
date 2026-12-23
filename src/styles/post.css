@@ -81,12 +81,16 @@
   color: var(--quiet);
 }
 
-/* Quotes: a grey callout with a dark edge. The last line says whose words they are. */
+/* Quotes: a grey callout with a dark edge, as round as the logos on the home page.
+   The edge is painted, so the corners trim it instead of bending it. The last
+   line says whose words they are. */
 .post__body blockquote {
   margin-bottom: 2rem;
-  padding: 1rem 1.25rem;
-  border-left: 2px solid var(--strong);
-  background: color-mix(in srgb, var(--strong) 4%, transparent);
+  padding: 1rem 1.25rem 1rem calc(1.25rem + 2px);
+  border-radius: 4px;
+  background:
+    linear-gradient(var(--strong), var(--strong)) 0 0 / 2px 100% no-repeat,
+    color-mix(in srgb, var(--strong) 4%, transparent);
 }
 
 .post__body blockquote p + p {
