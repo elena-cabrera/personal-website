@@ -25,12 +25,14 @@ async function query(path, params) {
 }
 
 async function visits(projectId, days) {
-  const until = new Date();
-  // Whole days, today included.
-  const first = Date.parse(until.toISOString().slice(0, 10)) - (days - 1) * DAY;
-  const range = { projectId, since: new Date(first).toISOString(), until: until.toISOString() };
+  const isoDate = (time) => new Date(time).toISOString().slice(0, 10);
+  const today = isoDate(Date.now());
+  const first = Date.parse(today) - (days - 1) * DAY;
+  // To include today, totals want its date and top lists want the time it is now.
+  const range = { projectId, since: isoDate(first), until: today };
+  const now = new Date().toISOString();
   const top = async (by) =>
-    (await query('aggregate', { ...range, by, limit: '8' })).map((row) => ({
+    (await query('aggregate', { ...range, until: now, by, limit: '8' })).map((row) => ({
       label: row[by] ?? '',
       visitors: row.visitors,
     }));
@@ -49,7 +51,7 @@ async function visits(projectId, days) {
     visitors: total.visitors,
     pageviews: total.pageviews,
     days: Array.from({ length: days }, (_, i) => {
-      const date = new Date(first + i * DAY).toISOString().slice(0, 10);
+      const date = isoDate(first + i * DAY);
       return { date, visitors: byDay.get(date) ?? 0 };
     }),
     pages,
