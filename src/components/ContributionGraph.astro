@@ -1,0 +1,42 @@
+---
+import { loadGraph } from '../data/github';
+
+// Asked once per dev session, not on every page view.
+const cache = globalThis as { contributionGraph?: ReturnType<typeof loadGraph> };
+const graph = await (cache.contributionGraph ??= loadGraph());
+const { caption = '', width = 0, height = 0, levels = ['', '', '', '', ''] } = graph ?? {};
+---
+
+<span class="graph" hidden={!graph}>
+  <svg width={width} height={height}>
+    {levels.map((d, level) => <path d={d} style={`color: var(--level-${level})`} />)}
+  </svg>
+  <span class="graph__caption">{caption}</span>
+</span>
+
+<script>
+  import { loadGraph } from '../data/github';
+
+  // Refreshed when the pointer or the keyboard first reaches the header, so it's
+  // usually ready by the GitHub icon. Touch screens never show it.
+  const header = document.querySelector('.home-head');
+  const graph = document.querySelector<HTMLElement>('.graph');
+  const controller = new AbortController();
+
+  async function refresh() {
+    controller.abort();
+    const fresh = await loadGraph();
+    if (!fresh || !graph) return;
+    const svg = graph.querySelector('svg')!;
+    svg.setAttribute('width', String(fresh.width));
+    svg.setAttribute('height', String(fresh.height));
+    svg.querySelectorAll('path').forEach((path, level) => path.setAttribute('d', fresh.levels[level]));
+    graph.querySelector('.graph__caption')!.textContent = fresh.caption;
+    graph.hidden = false;
+  }
+
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    header?.addEventListener('pointerenter', refresh, { signal: controller.signal });
+    header?.addEventListener('focusin', refresh, { signal: controller.signal });
+  }
+</script>

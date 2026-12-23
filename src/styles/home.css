@@ -1,0 +1,472 @@
+/* Home page: one quiet column, a label on the left and one line per thing. */
+.home {
+  --label: 4.5rem;
+  --gap: 2.25rem;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 5rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--quiet);
+}
+
+.home p {
+  letter-spacing: inherit;
+}
+
+.home-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  /* The rule sits halfway through a normal section gap. */
+  padding-bottom: calc(var(--gap) / 2 + 0.15rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The photo is grey on the front and in colour on the back; pointing at the front
+   colours it for a moment. It leans with the pointer (scripts/portrait.js); the
+   button itself never moves, so the pointer can't fall off mid-turn. */
+.portrait {
+  --turns: 0;
+  flex-shrink: 0;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  perspective: 22rem;
+}
+
+.portrait:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.portrait__tilt,
+.portrait__card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.portrait__card {
+  transform: rotateY(calc(var(--turns) * 180deg));
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+
+.portrait .portrait__front {
+  filter: grayscale(1);
+  transition: filter 350ms ease;
+}
+
+.portrait .portrait__back {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .portrait[aria-pressed='false']:hover:not(.is-grey) .portrait__front {
+    filter: grayscale(0);
+  }
+}
+
+/* Turned over: the front goes back to grey once it's out of sight. */
+.portrait[aria-pressed='true'] .portrait__front {
+  transition: filter 0s 400ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait__card {
+    transition: transform 720ms cubic-bezier(0.45, 0, 0.2, 1.12);
+  }
+}
+
+/* Trims the space above the name and below the icons, so what you see starts
+   and ends level with the photo. */
+.home-head__text {
+  margin-block: -0.3rem -0.375rem;
+}
+
+.home-head h1 {
+  color: var(--strong);
+}
+
+.home-head p {
+  text-wrap: pretty;
+}
+
+.socials {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: -0.4rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--strong);
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms ease;
+}
+
+.block {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  margin-top: var(--gap);
+}
+
+.home-head + .block {
+  margin-top: calc(var(--gap) / 2);
+}
+
+.block h2 {
+  font-weight: inherit;
+  padding-block: 0.15rem;
+}
+
+.home-head em,
+.row__name {
+  font-style: normal;
+  color: var(--strong);
+}
+
+/* Rows */
+.row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.15rem;
+}
+
+.row__main {
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.row__when {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Logos start on the same edge as the text of the other sections, centred on
+   the capitals of their row's first line. */
+.rows--logos .row,
+.rows--logos .row__more {
+  padding-left: 1.75rem;
+}
+
+.row__logo {
+  --centre: calc((1lh - 18px) / 2 - 0.058em);
+  position: absolute;
+  left: 0;
+  top: calc(0.15rem + var(--centre));
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  object-fit: cover;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+summary.row {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.row::-webkit-details-marker {
+  display: none;
+}
+
+.row__plus {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+details[open] .row__plus {
+  transform: rotate(45deg);
+}
+
+.row__more {
+  padding: 0.1rem 0 0.85rem;
+  text-wrap: pretty;
+}
+
+.row__more a {
+  color: var(--strong);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms ease;
+}
+
+.row__more a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Screenshots tucked behind a project, fanned out beside the column on hover;
+   the GitHub icon uses it too, for its contribution graph.
+   Each card is placed from the centre of .fan with --x, --y and --r. */
+.fan {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .fan {
+    display: block;
+    position: absolute;
+    z-index: 10;
+    right: 9.5rem;
+    top: -9.5rem;
+    pointer-events: none;
+  }
+
+  .fan > * {
+    --x: 0rem;
+    --y: 0rem;
+    --r: -3deg;
+    position: absolute;
+    z-index: calc(var(--n) * -1);
+    width: 12rem;
+    max-width: none;
+    height: auto;
+    border-radius: 0.6rem;
+    box-shadow:
+      0 0 0 0.5px rgb(0 0 0 / 0.14),
+      0 0.9rem 2rem -0.6rem rgb(0 0 0 / 0.3);
+    opacity: 0;
+    translate: -50% -50%;
+    transform: translateX(-1.5rem) scale(0.9);
+    transition:
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 140ms ease;
+  }
+
+  .fan--1 img {
+    width: 11rem;
+  }
+
+  .fan--4 img:nth-child(1) { --n: 0; --x: -2.9rem; --y: 3rem; --r: -4deg; }
+  .fan--4 img:nth-child(2) { --n: 1; --x: 3.4rem; --y: 4.3rem; --r: 7deg; }
+  .fan--4 img:nth-child(3) { --n: 2; --x: 2.7rem; --y: -3.4rem; --r: 5deg; }
+  .fan--4 img:nth-child(4) { --n: 3; --x: -3.4rem; --y: -4rem; --r: -8deg; }
+
+  .row:is(:hover, :focus-visible) .fan > *,
+  .socials a:is(:hover, :focus-visible) + .fan > * {
+    opacity: 1;
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    transition:
+      transform 460ms cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--n, 0) * 30ms),
+      opacity 160ms ease calc(var(--n, 0) * 30ms);
+  }
+}
+
+@media (min-width: 79rem) {
+  .fan {
+    right: -11.25rem;
+    top: 50%;
+  }
+}
+
+/* Contribution graph: hangs from the icon. GitHub's own greens. */
+.socials li {
+  position: relative;
+}
+
+.fan.fan--graph {
+  top: calc(100% + 0.5rem);
+  right: auto;
+  left: -0.75rem;
+}
+
+.fan > .graph {
+  --r: -1.5deg;
+  --level-0: #ebedf0;
+  --level-1: #9be9a8;
+  --level-2: #40c463;
+  --level-3: #30a14e;
+  --level-4: #216e39;
+  width: max-content;
+  padding: 0.85rem 0.9rem 0.6rem;
+  background: var(--page);
+  font-size: 0.75rem;
+  translate: none;
+  transform-origin: 1.6rem 0;
+}
+
+.dark .fan > .graph {
+  --level-0: #232329;
+  --level-1: #0e4429;
+  --level-2: #006d32;
+  --level-3: #26a641;
+  --level-4: #39d353;
+  background: #161619;
+}
+
+.graph svg {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.graph path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Reading one row quietens the rest. */
+@media (hover: hover) and (pointer: fine) {
+  .rows > li {
+    transition: opacity 180ms ease;
+  }
+
+  .rows:hover > li:not(:hover) {
+    opacity: 0.5;
+  }
+}
+
+.home a:focus-visible,
+.home summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Handwritten bits */
+.note--new {
+  flex-shrink: 0;
+  align-self: center;
+  margin: -0.4rem 0 -0.2rem -0.5rem;
+  font-size: 1.3rem;
+  transform: rotate(-4deg);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .socials a:hover {
+    transform: rotate(12deg);
+    opacity: 0.8;
+  }
+
+  .row:hover img.row__logo {
+    transform: rotate(12deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan > *,
+  .row:is(:hover, :focus-visible) .fan > *,
+  .socials a:is(:hover, :focus-visible) + .fan > * {
+    transition: opacity 140ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .semafor-mark rect {
+    animation: band-in 500ms cubic-bezier(0.23, 1, 0.32, 1) calc(350ms + var(--i) * 60ms) both;
+  }
+
+  .home {
+    interpolate-size: allow-keywords;
+  }
+
+  .home details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 220ms cubic-bezier(0.23, 1, 0.32, 1),
+      content-visibility 220ms allow-discrete;
+  }
+
+  .home details[open]::details-content {
+    height: auto;
+  }
+
+  .home > * {
+    animation: home-in 420ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation-delay: calc((sibling-index() - 1) * 45ms);
+  }
+}
+
+@keyframes band-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+@keyframes home-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* From here the text runs taller than any sensible photo. */
+@media (max-width: 34rem) {
+  .portrait {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (max-width: 41rem) {
+  .home {
+    --label: 0rem;
+    --gap: 2.25rem;
+    padding-top: 3rem;
+  }
+
+  .home-head {
+    gap: 1.1rem;
+  }
+
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .row {
+    padding-block: 0.4rem;
+  }
+
+  .rows--logos .row {
+    padding-left: 0;
+  }
+
+  /* Name on one line, the rest under it. */
+  .row__comma {
+    display: none;
+  }
+
+  .row__name {
+    display: block;
+  }
+
+  .row__logo {
+    position: static;
+    align-self: flex-start;
+    flex-shrink: 0;
+    margin: var(--centre) -0.4rem 0 0;
+  }
+}

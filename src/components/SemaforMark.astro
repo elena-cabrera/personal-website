@@ -1,0 +1,19 @@
+---
+/** semafor's logo, with the three bands that slide in on its own site. */
+const bands = [
+  { x: -30, width: 58.67, fill: '#ED4038' },
+  { x: 35.67, width: 28.66, fill: '#F5A314' },
+  { x: 71.33, width: 58.67, fill: '#2EB861' },
+];
+---
+
+<svg class="row__logo semafor-mark" viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <clipPath id="semafor-disc"><circle cx="50" cy="50" r="50"></circle></clipPath>
+  </defs>
+  <g clip-path="url(#semafor-disc)">
+    <g transform="rotate(30 50 50)">
+      {bands.map((band, i) => <rect style={`--i: ${i}`} y="-30" height="160" {...band} />)}
+    </g>
+  </g>
+</svg>

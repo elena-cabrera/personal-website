@@ -22,18 +22,18 @@ npm run preview  # preview production build
 /
 ├── public/                      # Static assets (copied as-is)
 │   ├── CNAME
-│   ├── assets/images/…          # Profile, stack, blog shared images
+│   ├── assets/images/…          # Profile, work, blog shared images
 │   └── blog/posts/{slug}/images # Post-specific images
 ├── src/
 │   ├── content/
 │   │   └── blog/                # Markdown blog posts
-│   ├── components/              # Nav, Footer, ThemeToggle, BlogCard
+│   ├── components/              # Nav, ThemeToggle, CollectionCard
 │   ├── layouts/BaseLayout.astro
 │   ├── pages/
 │   │   ├── index.astro          # Homepage
 │   │   └── blog/posts/[slug].astro
-│   ├── scripts/                 # Client JS (theme, reveals, etc.)
-│   └── styles/global.css
+│   ├── scripts/                 # Client JS (handwriting, collections)
+│   └── styles/                  # global.css, home.css
 └── .github/workflows/deploy.yml # GitHub Pages
 ```
 
@@ -52,8 +52,6 @@ thumbnail: /assets/images/blog/my-thumbnail.jpg
 description: Short summary for SEO / cards.
 ---
 
-![Cover](/assets/images/blog/my-thumbnail.jpg)
-
 Your post in **Markdown**. Images, lists, headings all work.
 
 ![Diagram](/blog/posts/my-new-post/images/diagram.png)
@@ -66,7 +64,15 @@ The filename (without `.md`) is the URL slug → `/blog/posts/my-new-post`.
 - Shared: `public/assets/images/blog/`
 - Post-specific: `public/blog/posts/my-new-post/images/`
 
-### 3. Verify
+### 3. Make its share card
+
+```bash
+npm run generate:og
+```
+
+Writes `public/og/{slug}.jpg`, the image people see when they share the link. It shows the title and note; to add a figure, put a `<template id="{slug}">` in `scripts/og/og-card.html`.
+
+### 4. Verify
 
 ```bash
 npm run dev
@@ -79,9 +85,11 @@ The homepage blog section picks up new posts automatically (newest first).
 | Field         | Description                                      |
 |---------------|--------------------------------------------------|
 | `title`       | Post title                                       |
+| `shortTitle`  | Optional, shorter title for the homepage list    |
+| `note`        | Optional, grey text after the title on the homepage |
 | `date`        | `YYYY-MM-DD`                                     |
 | `category`    | e.g. Product Management, AI                      |
-| `thumbnail`   | Path under `/public` for the homepage card image |
+| `thumbnail`   | Path under `/public` (not shown at the moment)   |
 | `description` | Used for meta description                        |
 
 ## Deploy
