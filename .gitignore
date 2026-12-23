@@ -26,7 +26,3 @@ Thumbs.db
 *.swp
 *.swo
 *~
-
-# OG video generation scratch
-scripts/og/.frames/
-scripts/og/me.jpg

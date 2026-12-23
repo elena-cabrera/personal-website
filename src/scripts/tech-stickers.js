@@ -1,11 +1,13 @@
 /**
  * Upgrade tech stack logos into peelable WebGL stickers (Sticker Forge).
  * The static <img> stays as the fallback until each sticker is ready, and
- * the ~800 KB bundle is only fetched when the section is about to scroll in.
+ * the ~800 KB bundle is only fetched once the page has settled and the
+ * section is about to scroll in.
  */
 import { createStickerSounds } from './sticker-sounds.js';
 
-const MODULE_SRC = '/vendor/sticker-forge/sticker-forge.es.js';
+// Absolute, so the dev server doesn't try to transform a file from /public.
+const MODULE_SRC = new URL('/vendor/sticker-forge/sticker-forge.es.js', document.baseURI).href;
 
 const CARRY_PROGRESS = 0.98;
 const SETTLE_RESET_MS = 1500;
@@ -187,4 +189,10 @@ function init() {
   observer.observe(section);
 }
 
-init();
+function whenSettled(run) {
+  const idle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 200));
+  if (document.readyState === 'complete') idle(run);
+  else window.addEventListener('load', () => idle(run), { once: true });
+}
+
+whenSettled(init);

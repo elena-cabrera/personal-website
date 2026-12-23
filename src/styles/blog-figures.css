@@ -1,0 +1,307 @@
+/* Small HTML figures inside blog posts. Positions are percentages of the plot,
+   so the line stretches with the column while text and stroke keep their size. */
+.figure {
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--quiet);
+}
+
+.figure__plot {
+  position: relative;
+  height: 11rem;
+}
+
+.figure__plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figure__plot path {
+  vector-effect: non-scaling-stroke;
+}
+
+.figure__plot .figure__ink {
+  stroke: var(--strong);
+}
+
+/* Story arc: --x and --y are set by story-arc.js as the dot travels. */
+.arc {
+  --x: 0;
+  --y: 80;
+}
+
+.arc .figure__ink {
+  clip-path: inset(-10% calc(100% - var(--x) * 1%) -10% -2%);
+}
+
+.arc__label {
+  position: absolute;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.arc__label--exposition { left: 0; top: 87%; }
+.arc__label--rising { right: 60%; top: 34%; }
+.arc__label--climax { left: 60%; top: -6%; transform: translateX(-50%); }
+.arc__label--falling { left: 71.5%; top: 34%; }
+.arc__label--resolution { right: 0; top: 69%; }
+
+.arc[data-stage='exposition'] .arc__label--exposition,
+.arc[data-stage='rising'] .arc__label--rising,
+.arc[data-stage='climax'] .arc__label--climax,
+.arc[data-stage='falling'] .arc__label--falling,
+.arc[data-stage='resolution'] .arc__label--resolution {
+  color: var(--strong);
+}
+
+.figure__dot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 4px var(--page);
+}
+
+/* A native slider on top handles mouse, touch and keyboard. It overhangs by
+   half a thumb so the thumb and the dot always share the same x. */
+.figure__range {
+  position: absolute;
+  left: -0.5rem;
+  top: 0;
+  width: calc(100% + 1rem);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.figure__range:active {
+  cursor: grabbing;
+}
+
+.figure__range::-webkit-slider-thumb {
+  width: 1rem;
+  height: 100%;
+}
+
+.figure__range::-moz-range-thumb {
+  width: 1rem;
+  height: 100%;
+  border: 0;
+}
+
+.figure:has(.figure__range:focus-visible) .figure__dot {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* SCR: three radios pick which stretch of the same line is inked. */
+.scr {
+  --from: 0;
+  --to: 25.7;
+}
+
+.scr:has([value='complication']:checked) {
+  --from: 26;
+  --to: 60;
+}
+
+.scr:has([value='resolution']:checked) {
+  --from: 60;
+  --to: 100;
+}
+
+.scr .figure__plot {
+  height: 8.5rem;
+}
+
+.scr .figure__ink {
+  clip-path: inset(-10% calc(100% - var(--to) * 1%) -10% calc(var(--from) * 1%));
+}
+
+.figure__stages {
+  display: grid;
+  grid-template-columns: 26fr 34fr 40fr;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.figure__stages label {
+  padding: 0.6rem 0.25rem 0.6rem 0;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.figure__stages label:hover,
+.figure__stages label:has(:checked) {
+  color: var(--strong);
+}
+
+.figure__stages label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+
+.figure__stages input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scr__lines {
+  display: grid;
+}
+
+.scr__lines > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.scr:has([value='situation']:checked) .scr__lines > :nth-child(1),
+.scr:has([value='complication']:checked) .scr__lines > :nth-child(2),
+.scr:has([value='resolution']:checked) .scr__lines > :nth-child(3) {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scr .figure__ink {
+    transition: clip-path 420ms cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  .scr__lines > span {
+    transition: opacity 200ms ease;
+  }
+}
+
+/* Polish: once in view, the filler fades (--at says when each word goes) until
+   only the four words that meant something are left. */
+@property --peel {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.polish__sheet {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  line-height: 1.9;
+}
+
+.polish__sheet b {
+  font-weight: inherit;
+  color: color-mix(in srgb, var(--strong) calc(var(--peel) * 1%), var(--quiet));
+}
+
+.polish__sheet span {
+  opacity: clamp(0.28, (var(--at) - var(--peel)) * 0.07, 1);
+}
+
+.polish figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+}
+
+/* Effort: where it goes by hand and with AI, drawn once. Each stretch takes as
+   long to draw as the work it stands for. */
+.effort {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.effort__row {
+  display: grid;
+  grid-template-columns: 4.5rem var(--thinking) 1fr;
+  column-gap: 0.375rem;
+}
+
+.effort__row--hand {
+  --thinking: 58%;
+}
+
+.effort__row--ai {
+  --thinking: 18%;
+}
+
+.effort__row > :first-child {
+  margin-top: -0.45rem;
+}
+
+.effort__row > :not(:first-child)::before {
+  content: '';
+  display: block;
+  height: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-radius: 99px;
+  background: var(--rule);
+}
+
+.effort__row > .effort__thinking::before {
+  background: var(--strong);
+}
+
+.effort__row > :first-child,
+.effort__thinking {
+  color: var(--strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polish {
+    --peel: 100;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .polish.is-visible {
+    animation: peel 3.6s ease-in-out 2.2s forwards;
+  }
+
+  .js-write .effort__row > :not(:first-child) {
+    opacity: 0;
+  }
+
+  .js-write .effort__row > :not(:first-child)::before {
+    clip-path: inset(0 100% 0 0 round 99px);
+  }
+
+  .js-write .effort.is-visible .effort__row > :not(:first-child) {
+    opacity: 1;
+    transition: opacity 200ms ease var(--from);
+  }
+
+  .js-write .effort.is-visible .effort__row > :not(:first-child)::before {
+    clip-path: inset(0 0 0 0 round 99px);
+    transition: clip-path var(--for) cubic-bezier(0.45, 0, 0.3, 1) var(--from);
+  }
+
+  .effort__row--hand .effort__thinking { --from: 150ms; --for: 1500ms; }
+  .effort__row--hand .effort__wording { --from: 1600ms; --for: 700ms; }
+  .effort__row--ai .effort__thinking { --from: 2500ms; --for: 300ms; }
+  .effort__row--ai .effort__wording { --from: 2750ms; --for: 650ms; }
+}
+
+@keyframes peel {
+  to {
+    --peel: 100;
+  }
+}

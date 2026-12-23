@@ -1,48 +1,42 @@
 /**
- * Theme Toggle Logic
- * Handles dark/light theme switching and persistence
+ * Theme toggle. The site follows the system until the visitor picks the other
+ * theme; picking the system's own theme again goes back to following it.
  */
-(function() {
-  function hasUserChoice() {
-    const v = localStorage.getItem('theme');
-    return v === 'light' || v === 'dark';
+const root = document.documentElement;
+const toggle = document.getElementById('switch');
+const system = window.matchMedia('(prefers-color-scheme: dark)');
+
+function stored() {
+  try {
+    return localStorage.getItem('theme');
+  } catch {
+    return null;
   }
+}
 
-  function apply(useDark) {
-    const root = document.documentElement;
-    const checkbox = document.getElementById('switch');
-    root.classList.toggle('dark', useDark);
-    if (checkbox) checkbox.checked = useDark;
+function store(theme) {
+  try {
+    if (theme) localStorage.setItem('theme', theme);
+    else localStorage.removeItem('theme');
+  } catch {
+    // The choice just won't outlive the page.
   }
+}
 
-  function initTheme() {
-    const root = document.documentElement;
-    const checkbox = document.getElementById('switch');
+function apply(dark) {
+  root.classList.toggle('dark', dark);
+  root.style.colorScheme = dark ? 'dark' : 'light';
+  toggle.checked = dark;
+}
 
-    // Initial state
-    const isDark = root.classList.contains('dark');
-    if (checkbox) checkbox.checked = isDark;
+apply(root.classList.contains('dark'));
 
-    // Set up checkbox listener
-    if (checkbox) {
-      checkbox.addEventListener('change', () => {
-        const nowDark = checkbox.checked;
-        apply(nowDark);
-        localStorage.setItem('theme', nowDark ? 'dark' : 'light');
-      });
-    }
+toggle.addEventListener('change', () => {
+  const dark = toggle.checked;
+  apply(dark);
+  store(dark === system.matches ? null : dark ? 'dark' : 'light');
+});
 
-    // Listen for system preference changes
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    mq.addEventListener('change', (e) => {
-      if (!hasUserChoice()) apply(e.matches);
-    });
-  }
-
-  // Run when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTheme);
-  } else {
-    initTheme();
-  }
-})();
+system.addEventListener('change', (event) => {
+  if (!stored()) apply(event.matches);
+});

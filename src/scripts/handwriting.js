@@ -1,6 +1,6 @@
 /**
  * Pen-on-paper entrances: each [data-write] element is written once, when it
- * scrolls into view. The text is wiped left to right, then its strokes are drawn.
+ * scrolls into view, wiped left to right.
  * `js-write` is set in the document head, and only when motion is allowed.
  */
 (function () {

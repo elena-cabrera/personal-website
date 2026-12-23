@@ -1,39 +1,56 @@
 /**
- * Play a soft click sound on interactive controls.
- * Delays same-tab navigations until the sound has started so unload
- * doesn't cut it off.
+ * Trackpad-like click on interactive controls: one sound going down, a quieter
+ * one coming back up. Delays same-tab navigations until both have been heard,
+ * so unload doesn't cut them off.
  *
- * Covered: links, scroll timeline, theme toggle, work read more/less.
+ * Covered: links, theme toggle, the expandable work rows and the photo.
  */
 (function () {
-  const SOUND_SRC = '/assets/sounds/mouse-click.mp3';
-  const VOLUME = 0.45;
-  const NAV_DELAY_MS = 120;
+  const PRESS_SRC = '/assets/sounds/click-press.wav';
+  const RELEASE_SRC = '/assets/sounds/click-release.wav';
+  const VOLUME = 0.3;
+  // A tap can go down and up in a couple of ms; a real key never does.
+  const MIN_HOLD_MS = 45;
+  const RELEASE_LENGTH_MS = 25;
   // Guard against label→checkbox synthesizing a second click
   const PLAY_GAP_MS = 120;
-  const CONTROL_SELECTOR = [
-    '.scroll-timeline [data-section-id]',
-    '.scroll-timeline__track',
-    '.theme-toggle',
-    '.work-expand-btn',
-  ].join(', ');
+  const CONTROL_SELECTOR = '.theme-toggle, summary, .portrait';
 
-  const base = new Audio(SOUND_SRC);
-  base.preload = 'auto';
-  base.volume = VOLUME;
+  [PRESS_SRC, RELEASE_SRC].forEach((src) => {
+    const audio = new Audio(src);
+    audio.preload = 'auto';
+  });
 
-  let lastPlayAt = 0;
-  let currentPlay = Promise.resolve();
+  let pressedAt = -Infinity;
+  let releaseAt = -Infinity;
+  let isDown = false;
 
-  function playClick() {
+  // No two real clicks are identical, so neither are these.
+  function play(src) {
+    const audio = new Audio(src);
+    audio.preservesPitch = false;
+    audio.playbackRate = 0.97 + Math.random() * 0.06;
+    audio.volume = VOLUME * (0.88 + Math.random() * 0.12);
+    audio.play().catch(() => {});
+  }
+
+  function press() {
     const now = performance.now();
-    if (now - lastPlayAt < PLAY_GAP_MS) return currentPlay;
-    lastPlayAt = now;
+    if (now - pressedAt < PLAY_GAP_MS) return false;
+    pressedAt = now;
+    play(PRESS_SRC);
+    return true;
+  }
 
-    const instance = new Audio(SOUND_SRC);
-    instance.volume = VOLUME;
-    currentPlay = instance.play().catch(() => {});
-    return currentPlay;
+  function release() {
+    const wait = Math.max(0, pressedAt + MIN_HOLD_MS - performance.now());
+    releaseAt = performance.now() + wait;
+    window.setTimeout(() => play(RELEASE_SRC), wait);
+  }
+
+  // Keyboard and scripted clicks have no pointer to follow.
+  function playClick() {
+    if (press()) release();
   }
 
   function findLink(event) {
@@ -101,11 +118,8 @@
   }
 
   function navigateAfterSound(href) {
-    currentPlay.finally(() => {
-      window.setTimeout(() => {
-        window.location.assign(href);
-      }, NAV_DELAY_MS);
-    });
+    const wait = Math.max(0, releaseAt - performance.now()) + RELEASE_LENGTH_MS;
+    window.setTimeout(() => window.location.assign(href), wait);
   }
 
   document.addEventListener(
@@ -113,21 +127,25 @@
     (event) => {
       if (event.button !== 0) return;
 
-      const link = findLink(event);
-      if (link) {
-        playClick();
-        markPlayed(link);
-        return;
-      }
-
-      const control = findControl(event);
-      if (control) {
-        playClick();
-        markPlayed(control);
-      }
+      const target = findLink(event) || findControl(event);
+      if (!target) return;
+      isDown = press();
+      markPlayed(target);
     },
     true
   );
+
+  document.addEventListener(
+    'pointerup',
+    () => {
+      if (isDown) release();
+      isDown = false;
+    },
+    true
+  );
+
+  // The gesture turned into a scroll or a drag: nothing was clicked.
+  document.addEventListener('pointercancel', () => (isDown = false), true);
 
   // Theme toggle: label click also fires change + a synthetic click on the
   // checkbox. Play on pointerdown (mouse/touch) or change (keyboard only).

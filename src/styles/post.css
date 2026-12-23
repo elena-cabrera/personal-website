@@ -1,0 +1,116 @@
+/* Blog posts: same column and type as the home page. One size throughout;
+   titles stand out by weight and a rule, never by scale. */
+.post {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 6rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--strong);
+}
+
+.post p {
+  letter-spacing: inherit;
+}
+
+.post__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.post__head h1 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.post__head time {
+  flex-shrink: 0;
+  color: var(--quiet);
+}
+
+.post__body > * + * {
+  margin-top: 1rem;
+}
+
+.post__body p,
+.post__body li {
+  text-wrap: pretty;
+}
+
+.post__body h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 3.25rem 2rem;
+  font-weight: 500;
+}
+
+.post__body h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.post__body strong {
+  font-weight: 500;
+}
+
+.post__body a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms ease;
+}
+
+.post__body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.post__body ul {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.post__body li::marker {
+  color: var(--quiet);
+}
+
+.post__body img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.post__body .figure {
+  margin-block: 2.5rem;
+}
+
+/* One plot has a label above its peak, the other has empty space: even them out. */
+.post__body .arc {
+  margin-top: 3rem;
+}
+
+.post__body .scr {
+  margin-top: 1.75rem;
+}
+
+/* With room to spare, the way back stays in the left margin, centred on the
+   title's line. */
+@media (min-width: 48rem) {
+  .post {
+    padding-top: 5rem;
+  }
+
+  .site-nav--aside {
+    position: fixed;
+    top: 4.55rem;
+    left: calc(50% - 21.75rem);
+    padding: 0;
+  }
+}

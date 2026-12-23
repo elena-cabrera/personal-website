@@ -3,19 +3,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", sans-serif;
-  --font-hand: "Reenie Beanie", "Bradley Hand", cursive;
-}
-
-/* Sticker canvases bleed a few pixels past the edge on narrow screens. Both are
-   needed: the root's value goes to the viewport, the body's does the clipping. */
-html,
-body {
-  overflow-x: clip;
+  --font-sans: "Geist", sans-serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
 }
 
 body {
-  font-weight: 450;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 p {
@@ -46,592 +41,48 @@ html {
 }
 
 .section-title {
-  margin-bottom: 0.85rem;
-  font-family: var(--font-hand);
-  font-size: 2.05rem;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: lowercase;
-  color: #27272a;
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #18181b;
 }
 
 .dark .section-title {
-  color: #e4e4e7;
-}
-
-.site-nav {
-  font-family: var(--font-hand);
-  font-size: 1.5rem;
-  font-weight: 400;
-  text-transform: lowercase;
-  min-height: 2.75rem;
-}
-
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.55rem 0.5rem;
-  margin: -0.2rem -0.1rem;
-  line-height: 1;
-  color: #52525b;
-  transition: color 160ms ease;
-}
-
-.site-nav a:hover {
-  color: #18181b;
-}
-
-.dark .site-nav a {
-  color: #a1a1aa;
-}
-
-.dark .site-nav a:hover {
   color: #fafafa;
 }
 
-.site-nav__sep {
-  color: #d4d4d8;
-}
-
-.dark .site-nav__sep {
-  color: #3f3f46;
-}
-
-.work-date {
-  font-family: var(--font-hand);
-  font-size: 1.5rem;
-  font-weight: 400;
-  text-transform: lowercase;
-  color: #52525b;
-  line-height: 1;
-  white-space: nowrap;
-  position: relative;
-}
-
-.dark .work-date {
-  color: #a1a1aa;
-}
-
-.work-role {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 0.4rem;
-  row-gap: 0.25rem;
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: #18181b;
-}
-
-.dark .work-role {
-  color: #fff;
-}
-
-.work-role__at {
-  font-weight: 400;
-  color: #a1a1aa;
-}
-
-.dark .work-role__at {
-  color: #71717a;
-}
-
-.work-company {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: 600;
-  color: inherit;
-  text-decoration: none;
-  line-height: 1;
-}
-
-.work-company__logo {
-  width: 16px !important;
-  height: 16px !important;
-  max-width: 16px;
-  max-height: 16px;
-  border-radius: 3px;
-  object-fit: cover;
-  flex-shrink: 0;
-  display: inline-block;
-  vertical-align: middle;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.work-company:hover .work-company__logo {
-  transform: rotate(12deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-company__logo {
-    transition: none;
-  }
-  .work-company:hover .work-company__logo {
-    transform: none;
-  }
-}
-
-.theme-toggle {
+.site-nav a {
   display: grid;
   place-items: center;
-  cursor: pointer;
-  line-height: 1;
-  padding: 0.25rem;
-}
-
-.theme-toggle input {
-  display: none;
-}
-
-.theme-toggle .icon {
-  grid-column: 1 / 1;
-  grid-row: 1 / 1;
-  transition: transform 500ms;
-  line-height: 0.1;
-}
-
-.theme-toggle .icon--sun {
-  transition-delay: 200ms;
-  color: currentColor;
-}
-
-.theme-toggle .icon--moon {
-  transform: scale(0);
-  color: currentColor;
-}
-
-.theme-toggle input:checked + .icon--sun {
-  transform: rotate(360deg) scale(0);
-}
-
-.theme-toggle input:checked ~ .icon--moon {
-  transition-delay: 200ms;
-  transform: scale(1) rotate(360deg);
-}
-
-.work-expand-clip {
-  overflow: hidden;
-}
-
-.work-expand-btn {
-  margin-top: 0.35rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font-size: 0.8rem;
-  color: #71717a;
-  letter-spacing: 0.01em;
-  transition: color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.work-expand-btn:hover {
-  color: #3f3f46;
-}
-
-.work-expand-btn:active {
-  transform: scale(0.97);
-}
-
-.dark .work-expand-btn {
-  color: #71717a;
-}
-
-.dark .work-expand-btn:hover {
-  color: #d4d4d8;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-expand-btn {
-    transition: color 160ms ease;
-  }
-  .work-expand-btn:active {
-    transform: none;
-  }
-}
-
-/* Scroll / load reveals (only after JS opts in) */
-html.js-reveal [data-reveal],
-html.js-reveal [data-reveal-row] .work-date,
-html.js-reveal [data-reveal-row] .min-w-0 {
-  opacity: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--strong) 6%, transparent);
+  color: var(--quiet);
   transition:
-    opacity var(--reveal-duration, 260ms) var(--reveal-ease, cubic-bezier(0.23, 1, 0.32, 1));
-  transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+    color 200ms ease-out,
+    background-color 200ms ease-out,
+    scale 200ms ease-out;
 }
 
-html.js-reveal [data-reveal-row] .min-w-0 {
-  transition-delay: 0ms;
+.site-nav a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
-html.js-reveal [data-reveal].is-revealed,
-html.js-reveal [data-reveal-row].is-revealed .work-date,
-html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.js-reveal [data-reveal],
-  html.js-reveal [data-reveal-row] .work-date,
-  html.js-reveal [data-reveal-row] .min-w-0 {
-    opacity: 1;
-    transition: none;
-    transition-delay: 0ms;
+@media (hover: hover) {
+  .site-nav a:hover {
+    background: color-mix(in srgb, var(--strong) 10%, transparent);
+    color: var(--strong);
   }
 }
 
-.tech-sticker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.tech-sticker__logo {
-  width: 3rem;
-  height: 3rem;
-  display: grid;
-  place-items: center;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-  filter:
-    drop-shadow(0 0 1.25px #fff)
-    drop-shadow(0 0 1.25px #fff)
-    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
-}
-
-.tech-sticker__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.tech-sticker:hover .tech-sticker__logo {
-  transform: translateY(-4px) scale(1.08) rotate(-6deg);
-  filter:
-    drop-shadow(0 0 1.25px #fff)
-    drop-shadow(0 0 1.25px #fff)
-    drop-shadow(0 6px 10px rgba(0, 0, 0, 0.2));
-}
-
-.tech-sticker:nth-child(even):hover .tech-sticker__logo {
-  transform: translateY(-4px) scale(1.08) rotate(6deg);
-}
-
-.tech-sticker:active .tech-sticker__logo {
-  transform: translateY(-1px) scale(1.02) rotate(-2deg);
-  transition-duration: 100ms;
-}
-
-.tech-sticker:nth-child(even):active .tech-sticker__logo {
-  transform: translateY(-1px) scale(1.02) rotate(2deg);
-}
-
-/* Peelable WebGL sticker (Sticker Forge); the canvas is larger than the logo
-   slot so the curl and shadow have room without shifting the layout. */
-.tech-sticker__logo {
-  position: relative;
-}
-
-.tech-sticker__canvas {
-  position: absolute;
-  inset: -1.25rem;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tech-sticker__canvas canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-}
-
-/* A fully peeled sticker following the pointer before it is dropped. */
-.tech-sticker__carry {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  width: 3.2rem;
-  height: 3.2rem;
-  object-fit: contain;
-  pointer-events: none;
-  filter:
-    drop-shadow(0 0 1.5px #fff)
-    drop-shadow(0 0 1.5px #fff)
-    drop-shadow(0 0 1px #fff)
-    drop-shadow(0 10px 14px rgba(0, 0, 0, 0.25));
-}
-
-/* Sticker Forge focuses the canvas on grab; it is not keyboard operable. */
-.tech-sticker__canvas canvas:focus {
-  outline: none;
-}
-
-.tech-sticker__logo.is-live .tech-sticker__canvas {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.tech-sticker__logo.is-live img {
-  visibility: hidden;
-}
-
-.tech-sticker__logo.is-live,
-.tech-sticker:hover .tech-sticker__logo.is-live,
-.tech-sticker:active .tech-sticker__logo.is-live {
-  transform: none;
-  filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tech-sticker__logo {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a:active {
+    scale: 0.96;
   }
-  .tech-sticker:hover .tech-sticker__logo,
-  .tech-sticker:nth-child(even):hover .tech-sticker__logo,
-  .tech-sticker:active .tech-sticker__logo,
-  .tech-sticker:nth-child(even):active .tech-sticker__logo {
-    transform: none;
-  }
-}
-
-/* Scroll timeline */
-.scroll-timeline {
-  display: none;
-  position: fixed;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 30;
-  pointer-events: none;
-}
-
-@media (min-width: 1100px) {
-  .scroll-timeline {
-    display: block;
-  }
-}
-
-.scroll-timeline__track {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.28rem;
-  padding: 0.7rem 0.45rem;
-  pointer-events: auto;
-}
-
-.scroll-timeline__line {
-  display: block;
-  height: 1.5px;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  border-radius: 999px;
-  background: #c4c4c8;
-  opacity: 0.55;
-  transform-origin: center;
-  transition: background-color 160ms ease;
-}
-
-.dark .scroll-timeline__line {
-  background: #52525b;
-}
-
-.scroll-timeline__line--tick {
-  position: relative;
-  width: 10px;
-  cursor: pointer;
-  pointer-events: auto;
-  background: #c4c4c8;
-}
-
-.scroll-timeline__line--tick::before {
-  content: '';
-  position: absolute;
-  inset: -4px -8px;
-}
-
-.scroll-timeline__line--mark {
-  position: relative;
-  width: 18px;
-  height: 2px;
-  cursor: pointer;
-  background: transparent;
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-
-.scroll-timeline__line--mark::before {
-  content: '';
-  position: absolute;
-  inset: -6px -10px;
-}
-
-.scroll-timeline__bar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 999px;
-  background: #a1a1aa;
-  opacity: 0.75;
-  transform-origin: center;
-  transition: background-color 160ms ease;
-}
-
-.dark .scroll-timeline__bar {
-  background: #71717a;
-}
-
-.scroll-timeline__line--mark.is-active .scroll-timeline__bar {
-  background: #52525b;
-}
-
-.dark .scroll-timeline__line--mark.is-active .scroll-timeline__bar {
-  background: #a1a1aa;
-}
-
-.scroll-timeline__line--mark:hover .scroll-timeline__bar,
-.scroll-timeline__line--mark:focus-visible .scroll-timeline__bar {
-  background: #18181b;
-}
-
-.scroll-timeline__line--mark:focus-visible {
-  outline: none;
-}
-
-.dark .scroll-timeline__line--mark:hover .scroll-timeline__bar,
-.dark .scroll-timeline__line--mark:focus-visible .scroll-timeline__bar {
-  background: #f4f4f5;
-}
-
-.scroll-timeline__hover-tooltip {
-  position: absolute;
-  left: calc(100% + 0.55rem);
-  top: 0;
-  z-index: 2;
-  white-space: nowrap;
-  font-family: var(--font-hand);
-  font-size: 1.3rem;
-  font-weight: 400;
-  text-transform: lowercase;
-  color: #3f3f46;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 0.35rem;
-  padding: 0.22rem 0.45rem;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-50%) translateX(-3px) scale(0.97);
-  transform-origin: left center;
-  transition:
-    opacity 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    visibility 140ms;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.dark .scroll-timeline__hover-tooltip {
-  color: #e4e4e7;
-  background: rgba(39, 39, 42, 0.94);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-}
-
-.scroll-timeline__hover-tooltip[data-visible="1"] {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(-50%) translateX(0) scale(1);
-}
-
-.scroll-timeline__hover-tooltip[data-instant="1"] {
-  transition-duration: 0ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-timeline__line,
-  .scroll-timeline__bar {
-    transition: background-color 160ms ease;
-  }
-  .scroll-timeline__hover-tooltip {
-    transition: opacity 140ms ease, visibility 140ms;
-    transform: translateY(-50%);
-  }
-  .scroll-timeline__hover-tooltip[data-visible="1"] {
-    transform: translateY(-50%);
-  }
-}
-
-/* Blog post markdown — match homepage .prose-body / .prose-em */
-.blog-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 42rem;
-}
-
-.blog-content > img:first-child {
-  margin-bottom: 0.5rem;
-}
-
-.blog-content img {
-  width: 100%;
-  max-height: 24rem;
-  border-radius: 0.5rem;
-  object-fit: cover;
-}
-
-.blog-content p,
-.blog-content li {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  letter-spacing: -0.01em;
-  color: #52525b;
-  transition: color 150ms ease;
-}
-
-.dark .blog-content p,
-.dark .blog-content li {
-  color: #a1a1aa;
-}
-
-.blog-content strong {
-  font-weight: inherit;
-  color: #27272a;
-}
-
-.dark .blog-content strong {
-  color: #e4e4e7;
-}
-
-.blog-content ul {
-  list-style-type: disc;
-  list-style-position: inside;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.blog-content h2 {
-  padding-top: 0.5rem;
-  font-size: 1.05rem;
-  line-height: 1.45;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #18181b;
-  transition: color 150ms ease;
-}
-
-.dark .blog-content h2 {
-  color: #f4f4f5;
 }
 
 .collections-toolbar {
@@ -1534,37 +985,108 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   text-transform: lowercase;
 }
 
-/* Home contact LinkedIn: subtle rainbow text sweep on hover/focus */
-.contact-linkedin {
-  display: inline-block;
-  transform-origin: 50% 50%;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-  outline-offset: 0.15em;
-  background-image: linear-gradient(
-    90deg,
-    currentColor 0% 33.33%,
-    #c69bc4 40%,
-    #ed705a 45%,
-    #efb94f 50%,
-    #b9c8e8 55%,
-    #5f8fe0 60%,
-    currentColor 66.67% 100%
-  );
-  background-size: 300% 100%;
-  background-position: 100% 0;
-  background-repeat: no-repeat;
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.25rem;
+}
+
+.theme-toggle:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.theme-toggle .icon {
+  grid-column: 1 / 1;
+  grid-row: 1 / 1;
+  transition: transform 500ms;
+  line-height: 0.1;
+}
+
+.theme-toggle .icon--sun {
+  transition-delay: 200ms;
+  color: currentColor;
+}
+
+.theme-toggle .icon--moon {
+  transform: scale(0);
+  color: currentColor;
+}
+
+.theme-toggle input:checked ~ .icon--sun {
+  transform: rotate(360deg) scale(0);
+}
+
+.theme-toggle input:checked ~ .icon--moon {
+  transition-delay: 200ms;
+  transform: scale(1) rotate(360deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .icon {
+    transition: none;
+  }
+}
+
+/* Colours shared by the page chrome and the home page. */
+:root {
+  --page: #fdfdfc;
+  --strong: #171717;
+  --quiet: #7d7d80;
+  --rule: #e4e4e7;
+  --ink: #5b6785;
+}
+
+.dark {
+  --page: #0b0b0d;
+  --strong: #ededed;
+  --quiet: #8a8a8f;
+  --rule: #2a2a2f;
+  --ink: #a3adc4;
+}
+
+body {
+  background: var(--page);
+}
+
+/* Rainbow sweep through the letters on hover: place names on the home page, bold
+   text in posts. Inline, so a phrase can wrap and the sweep follows its lines. */
+.rainbow,
+.post__body strong {
+  background: linear-gradient(
+      90deg,
+      currentColor 0% 33.33%,
+      #c69bc4 40%,
+      #ed705a 45%,
+      #efb94f 50%,
+      #b9c8e8 55%,
+      #5f8fe0 60%,
+      currentColor 66.67% 100%
+    )
+    100% 0 / 300% 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.contact-linkedin:hover,
-.contact-linkedin:focus-visible {
-  transform: scale(1.03);
-  animation: contact-linkedin-sweep 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+@media (prefers-reduced-motion: no-preference) {
+  /* Ease-in-out, but a gentle one: a strong curve rushes through the middle,
+     which is where the colours are. Class set by scripts/rainbow.js. */
+  :is(.rainbow, .post__body strong).is-sweeping {
+    animation: rainbow-sweep 1.4s cubic-bezier(0.3, 0.1, 0.4, 1) both;
+  }
 }
 
-@keyframes contact-linkedin-sweep {
+@media (prefers-reduced-motion: reduce) {
+  :is(.rainbow, .post__body strong):hover {
+    background-image: linear-gradient(90deg, #c69bc4, #ed705a, #efb94f, #b9c8e8, #5f8fe0);
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes rainbow-sweep {
   from {
     background-position: 100% 0;
   }
@@ -1573,220 +1095,15 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .contact-linkedin {
-    transition: none;
-    background-image: none;
-    -webkit-text-fill-color: currentColor;
-  }
-
-  .contact-linkedin:hover,
-  .contact-linkedin:focus-visible {
-    transform: none;
-    animation: none;
-    -webkit-text-fill-color: transparent;
-    background-image: linear-gradient(
-      90deg,
-      #c69bc4,
-      #ed705a,
-      #efb94f,
-      #b9c8e8,
-      #5f8fe0
-    );
-    background-size: 100% 100%;
-    background-position: 0 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-}
-
-/* Notebook layer: dotted paper on the home page, annotations in blue pen */
-:root {
-  --ink: #2f55d4;
-  --paper: 255 255 255;
-  --paper-dot: #cfcfd6;
-}
-
-.dark {
-  --ink: #9db4ff;
-  --paper: 9 9 11;
-  --paper-dot: #34343b;
-}
-
-/* The dots fade behind the text column so they never compete with the copy. */
-body:has(#hero) {
-  position: relative;
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent calc(50% - 32rem),
-      rgb(var(--paper) / 0.72) calc(50% - 23rem),
-      rgb(var(--paper) / 0.72) calc(50% + 23rem),
-      transparent calc(50% + 32rem)
-    ),
-    radial-gradient(var(--paper-dot) 1.1px, transparent 1.1px);
-  background-size:
-    auto,
-    22px 22px;
-}
-
-/* Pointer highlight, drawn by paper-dots.js between the paper and the content. */
-.paper-dots {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: clip;
-  color: var(--ink);
-  pointer-events: none;
-}
-
-.paper-dots canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.note,
-.signature {
+/* Annotations in faded ink. */
+.note {
   font-family: var(--font-hand);
   line-height: 1;
   letter-spacing: 0;
   color: var(--ink);
 }
 
-.note svg,
-.ink-underline svg,
-.sketch svg {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  overflow: visible;
-}
-
-.note--peel {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 0.4rem;
-  margin: 1rem 0.9rem 0 0;
-  font-size: 1.9rem;
-  transform: rotate(-2deg);
-}
-
-.note--peel svg {
-  width: 4.4rem;
-  height: 3.4rem;
-}
-
-/* Lives in the left margin, so only when there is one. */
-.note--here {
-  display: none;
-}
-
-@media (min-width: 1100px) {
-  .note--here {
-    display: block;
-    position: absolute;
-    right: calc(100% + 2.6rem);
-    top: 0.85rem;
-    font-size: 1.8rem;
-    white-space: nowrap;
-    text-transform: none;
-    transform: rotate(-5deg);
-  }
-
-  .note--here svg {
-    position: absolute;
-    left: calc(100% + 0.2rem);
-    top: -0.55rem;
-    width: 1.9rem;
-  }
-}
-
-.ink-underline {
-  position: relative;
-  white-space: nowrap;
-}
-
-.ink-underline svg {
-  position: absolute;
-  left: -2%;
-  bottom: -0.38em;
-  width: 104%;
-  height: 0.5em;
-  stroke-width: 1.6;
-}
-
-.polaroid {
-  flex-shrink: 0;
-  margin-right: 0.5rem;
-  padding: 0.35rem 0.35rem 1rem;
-  background: #fff;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.13),
-    0 6px 16px rgba(0, 0, 0, 0.11);
-  transform: rotate(-3deg);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dark .polaroid {
-  background: #e4e4e7;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .polaroid:hover {
-    transform: rotate(1deg);
-  }
-}
-
-.sketch {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  aspect-ratio: 16 / 9;
-  font-family: var(--font-hand);
-  font-size: 1.9rem;
-  line-height: 1;
-  color: #71717a;
-}
-
-.dark .sketch {
-  color: #a1a1aa;
-}
-
-.sketch .sketch__box {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  stroke: #a1a1aa;
-  stroke-dasharray: 9 8;
-}
-
-.dark .sketch .sketch__box {
-  stroke: #52525b;
-}
-
-.sketch .sketch__bulb {
-  width: 3rem;
-  stroke: currentColor;
-}
-
-.signature {
-  display: block;
-  width: fit-content;
-  margin-top: 0.6rem;
-  font-size: 2.7rem;
-  transform: rotate(-3deg);
-  transform-origin: left;
-}
-
-/* Handwriting: text is wiped in like a moving pen, then its strokes are drawn.
+/* Handwriting: text is wiped in like a moving pen.
    The padding keeps overhanging letters inside the mask. */
 .wipe {
   display: block;
@@ -1803,34 +1120,13 @@ html.js-write .wipe {
   mask-repeat: no-repeat;
 }
 
-html.js-write [data-write] path {
-  stroke-dasharray: 1 2;
-  stroke-dashoffset: 1.1;
-}
-
 html.js-write .wipe.is-written,
 html.js-write .is-written .wipe {
   animation: write-text var(--write-duration, 500ms) cubic-bezier(0.35, 0.1, 0.65, 1) both;
 }
 
-html.js-write .is-written path {
-  animation: draw-stroke 480ms cubic-bezier(0.4, 0, 0.2, 1) calc(var(--write-duration, 0ms) + 80ms)
-    both;
-}
-
-html.js-write .is-written path + path {
-  animation-duration: 180ms;
-  animation-delay: calc(var(--write-duration, 0ms) + 520ms);
-}
-
 @keyframes write-text {
   to {
     mask-position: 0 0;
-  }
-}
-
-@keyframes draw-stroke {
-  to {
-    stroke-dashoffset: 0;
   }
 }
