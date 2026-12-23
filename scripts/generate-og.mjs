@@ -41,7 +41,7 @@ try {
   for (const card of cards) {
     await page.evaluate(async (data) => {
       window.show(data);
-      await Promise.all(['400', '500'].map((weight) => document.fonts.load(`${weight} 40px Geist`)));
+      await Promise.all(['400', '500', 'italic 400'].map((style) => document.fonts.load(`${style} 40px Geist`)));
       await Promise.all([...document.images].map((image) => image.decode()));
     }, card);
     await sharp(await page.screenshot())
