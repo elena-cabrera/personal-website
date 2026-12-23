@@ -32,6 +32,7 @@ const image = existsSync(`public${card}`) ? card : undefined;
       </header>
       <div class="post__body">
         <Content />
+        {download && <>
         <p class="download">
           <a class="download__button" href={`/downloads/${download.file}`} download>Download for Mac</a>
           <span>Free, {download.size}, macOS {download.macos} or later</span>
@@ -48,6 +49,7 @@ const image = existsSync(`public${card}`) ? card : undefined;
           <li>Click Open Anyway next to {title} and confirm with your password.</li>
         </ol>
         <p>You only have to do this once.</p>
+        </>}
       </div>
     </article>
   </main>
@@ -55,5 +57,7 @@ const image = existsSync(`public${card}`) ? card : undefined;
   <script>
     import '../../scripts/handwriting.js';
     import '../../scripts/mirror-demo.js';
+    import '../../scripts/places-demo.js';
+    import '../../scripts/copy.js';
   </script>
 </BaseLayout>

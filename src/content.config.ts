@@ -23,7 +23,7 @@ const projects = defineCollection({
     note: z.string(),
     description: z.string(),
     // A Mac app served from public/downloads.
-    download: z.object({ file: z.string(), size: z.string(), macos: z.number() }),
+    download: z.object({ file: z.string(), size: z.string(), macos: z.number() }).optional(),
   }),
 });
 
