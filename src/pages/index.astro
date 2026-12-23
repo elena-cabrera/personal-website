@@ -2,6 +2,7 @@
 import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContributionGraph from '../components/ContributionGraph.astro';
+import GuaranaMark from '../components/GuaranaMark.astro';
 import SemaforMark from '../components/SemaforMark.astro';
 import { getCollection } from 'astro:content';
 
@@ -40,7 +41,7 @@ const projects = [
   {
     name: 'guarana',
     note: 'a little fruit that keeps your Mac awake',
-    logo: '/assets/images/projects/guarana.png',
+    logo: GuaranaMark,
     url: 'https://guarana.elenacabrera.xyz',
     shots: [{ src: '/assets/images/projects/guarana-panel.webp', width: 480, height: 755 }],
     isNew: true,
@@ -218,14 +219,15 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     import '../scripts/handwriting.js';
     import '../scripts/portrait.js';
 
-    // semafor's bands slide in on load; pointing at its row plays them again.
-    const mark = document.querySelector('.semafor-mark');
-    mark?.closest('.row')?.addEventListener('pointerenter', () => {
-      mark.querySelectorAll('rect').forEach((band, i) => {
-        const [slide] = band.getAnimations();
-        slide?.effect?.updateTiming({ delay: i * 60 });
-        slide?.cancel();
-        slide?.play();
+    // semafor's bands slide in and guarana's eye blinks on load; pointing at the row plays it again.
+    document.querySelectorAll('.semafor-mark, .guarana-mark').forEach((mark) => {
+      mark.closest('.row')?.addEventListener('pointerenter', () => {
+        mark.querySelectorAll('rect, .eye').forEach((part, i) => {
+          const [motion] = part.getAnimations();
+          motion?.effect?.updateTiming({ delay: i * 60 });
+          motion?.cancel();
+          motion?.play();
+        });
       });
     });
   </script>
