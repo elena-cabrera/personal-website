@@ -7,19 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@450;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@450;500;600;700&family=Reenie+Beanie&display=block"
       rel="stylesheet"
     />
     <style>
-      @font-face {
-        font-family: 'Geist Mono';
-        font-style: normal;
-        font-display: block;
-        font-weight: 400;
-        src: url('https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/files/geist-mono-latin-400-normal.woff2')
-          format('woff2');
-      }
-
       * {
         box-sizing: border-box;
         margin: 0;
@@ -46,10 +37,7 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background:
-          radial-gradient(ellipse 900px 520px at 18% 30%, rgba(228, 228, 231, 0.9) 0%, transparent 62%),
-          radial-gradient(ellipse 700px 480px at 88% 78%, rgba(212, 212, 216, 0.55) 0%, transparent 58%),
-          linear-gradient(145deg, #ffffff 0%, #f4f4f5 48%, #ececef 100%);
+        background: radial-gradient(#cfcfd6 1.6px, transparent 1.6px) 0 0 / 30px 30px #fff;
       }
 
       .grain {
@@ -62,39 +50,12 @@
         mix-blend-mode: multiply;
       }
 
-      .orb {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(40px);
-        opacity: 0.55;
-        will-change: transform;
-      }
-
-      .orb-a {
-        width: 340px;
-        height: 340px;
-        left: -60px;
-        top: -80px;
-        background: radial-gradient(circle, #d4d4d8 0%, transparent 70%);
-      }
-
-      .orb-b {
-        width: 280px;
-        height: 280px;
-        right: -40px;
-        bottom: -70px;
-        background: radial-gradient(circle, #a1a1aa 0%, transparent 70%);
-        opacity: 0.28;
-      }
-
       .frame {
         position: absolute;
         inset: 36px;
         border: 1px solid rgba(24, 24, 27, 0.08);
         border-radius: 28px;
-        background: rgba(255, 255, 255, 0.55);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.72);
         box-shadow:
           0 1px 0 rgba(255, 255, 255, 0.8) inset,
           0 24px 60px rgba(24, 24, 27, 0.06);
@@ -104,7 +65,7 @@
         position: absolute;
         inset: 0;
         display: grid;
-        grid-template-columns: 196px 1fr;
+        grid-template-columns: 216px 1fr;
         gap: 44px;
         align-items: center;
         padding: 72px 80px 72px 72px;
@@ -112,26 +73,21 @@
 
       .photo-wrap {
         position: relative;
-        width: 196px;
-        height: 196px;
+        width: 216px;
+        padding: 10px 10px 34px;
+        background: #fff;
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.13),
+          0 14px 34px rgba(0, 0, 0, 0.13);
+        transform: rotate(-3deg);
+        overflow: hidden;
       }
 
       .photo {
         width: 196px;
         height: 196px;
-        border-radius: 36px;
         object-fit: cover;
         display: block;
-        box-shadow: 0 18px 40px rgba(24, 24, 27, 0.12);
-        will-change: transform;
-      }
-
-      .photo-ring {
-        position: absolute;
-        inset: -8px;
-        border-radius: 42px;
-        border: 1px solid rgba(24, 24, 27, 0.08);
-        pointer-events: none;
       }
 
       .copy {
@@ -142,12 +98,11 @@
       }
 
       .label {
-        font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 15px;
+        font-family: 'Reenie Beanie', cursive;
+        line-height: 1;
+        font-size: 40px;
         font-weight: 400;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #a1a1aa;
+        color: #2f55d4;
       }
 
       .name {
@@ -164,7 +119,7 @@
         letter-spacing: -0.02em;
         line-height: 1.3;
         color: #52525b;
-        max-width: 26ch;
+        max-width: 34ch;
       }
 
       .tagline strong {
@@ -181,12 +136,12 @@
       }
 
       .project-label {
-        font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 14px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #a1a1aa;
+        font-family: 'Reenie Beanie', cursive;
+        line-height: 1;
+        font-size: 34px;
+        color: #52525b;
         flex-shrink: 0;
+        transform: translateY(-10px);
       }
 
       .project-stack {
@@ -234,10 +189,10 @@
       }
 
       .domain {
-        font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 16px;
-        letter-spacing: 0.04em;
-        color: #a1a1aa;
+        font-family: 'Reenie Beanie', cursive;
+        line-height: 1;
+        font-size: 34px;
+        color: #52525b;
       }
 
       .dots {
@@ -256,23 +211,20 @@
   </head>
   <body>
     <div class="stage" id="stage">
-      <div class="orb orb-a" data-anim="orbA"></div>
-      <div class="orb orb-b" data-anim="orbB"></div>
       <div class="grain"></div>
       <div class="frame">
         <div class="content">
           <div class="photo-wrap">
-            <img class="photo" data-anim="photo" src="me.jpg" alt="" width="196" height="196" />
-            <div class="photo-ring"></div>
+            <img class="photo" src="me.jpg" alt="" width="196" height="196" />
           </div>
           <div class="copy">
-            <p class="label">Personal site</p>
+            <p class="label">hi, i'm</p>
             <h1 class="name">Elena Cabrera</h1>
             <p class="tagline">
               <strong>Builder.</strong> Creating software products and solving problems in creative ways.
             </p>
             <div class="project-row">
-              <span class="project-label">Projects</span>
+              <span class="project-label">projects</span>
               <div class="project-stack">
                 <div class="project" data-project="0">
                   <span class="project-name">Semafor</span>
@@ -351,14 +303,6 @@
           dot.style.background = active ? '#18181b' : '#d4d4d8';
           dot.style.transform = active ? 'scale(1.25)' : 'scale(1)';
         });
-
-        const photo = document.querySelector('[data-anim="photo"]');
-        const orbA = document.querySelector('[data-anim="orbA"]');
-        const orbB = document.querySelector('[data-anim="orbB"]');
-        const angle = loop * Math.PI * 2;
-        photo.style.transform = `scale(${1 + Math.sin(angle) * 0.012})`;
-        orbA.style.transform = `translate(${Math.cos(angle) * 18}px, ${Math.sin(angle) * 12}px)`;
-        orbB.style.transform = `translate(${Math.sin(angle) * -16}px, ${Math.cos(angle) * 14}px)`;
       };
 
       window.__setProgress(0);

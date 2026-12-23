@@ -4,18 +4,14 @@
 
 @theme {
   --font-sans: "Inter", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Reenie Beanie", "Bradley Hand", cursive;
 }
 
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url("https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/files/geist-mono-latin-400-normal.woff2")
-      format("woff2"),
-    url("https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/files/geist-mono-latin-400-normal.woff")
-      format("woff");
+/* Sticker canvases bleed a few pixels past the edge on narrow screens. Both are
+   needed: the root's value goes to the viewport, the body's does the clipping. */
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -51,24 +47,23 @@ html {
 
 .section-title {
   margin-bottom: 0.85rem;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
+  font-family: var(--font-hand);
+  font-size: 2.05rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a1a1aa;
+  line-height: 1;
+  text-transform: lowercase;
+  color: #27272a;
 }
 
 .dark .section-title {
-  color: #71717a;
+  color: #e4e4e7;
 }
 
 .site-nav {
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   min-height: 2.75rem;
 }
 
@@ -77,20 +72,21 @@ html {
   align-items: center;
   padding: 0.55rem 0.5rem;
   margin: -0.2rem -0.1rem;
-  color: #a1a1aa;
+  line-height: 1;
+  color: #52525b;
   transition: color 160ms ease;
 }
 
 .site-nav a:hover {
-  color: #3f3f46;
+  color: #18181b;
 }
 
 .dark .site-nav a {
-  color: #71717a;
+  color: #a1a1aa;
 }
 
 .dark .site-nav a:hover {
-  color: #d4d4d8;
+  color: #fafafa;
 }
 
 .site-nav__sep {
@@ -102,18 +98,18 @@ html {
 }
 
 .work-date {
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #a1a1aa;
-  line-height: 1.4;
-  padding-top: 0.15rem;
+  text-transform: lowercase;
+  color: #52525b;
+  line-height: 1;
+  white-space: nowrap;
+  position: relative;
 }
 
 .dark .work-date {
-  color: #71717a;
+  color: #a1a1aa;
 }
 
 .work-role {
@@ -522,11 +518,10 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   top: 0;
   z-index: 2;
   white-space: nowrap;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: #3f3f46;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.06);
@@ -689,11 +684,10 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 .collections-row__label {
   flex: 0 0 3.5rem;
   margin-top: 0.28rem;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #a1a1aa;
 }
 
@@ -718,11 +712,10 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   border: 0;
   background: none;
   cursor: pointer;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #a1a1aa;
   transition: color 160ms ease;
 }
@@ -768,11 +761,10 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   border: 1px solid #e4e4e7;
   background: transparent;
   cursor: pointer;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #71717a;
   transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
@@ -806,10 +798,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 
 .collections-count {
   margin: 0;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #a1a1aa;
 }
 
@@ -892,10 +883,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   margin-top: 0.1rem;
   border-radius: 2px;
   flex-shrink: 0;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: #71717a;
   background: #f4f4f5;
 }
@@ -922,10 +912,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: 0.45rem;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #a1a1aa;
 }
 
@@ -1085,10 +1074,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 
 .landing-detail__eyebrow {
   margin: 0;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #a1a1aa;
 }
 
@@ -1128,10 +1116,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   flex-wrap: wrap;
   gap: 0.45rem;
   margin: 0;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
 }
 
 .landing-detail__tags--style {
@@ -1255,7 +1242,6 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 }
 
 .landing-detail__permalink {
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.75rem;
   color: #71717a;
   text-decoration: none;
@@ -1286,10 +1272,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 
 .launch-detail__meta {
   margin: 0;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #a1a1aa;
 }
 
@@ -1304,10 +1289,9 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
   display: inline-block;
   padding: 0.18rem 0.5rem;
   border: 1px solid #e4e4e7;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: lowercase;
   color: #3f3f46;
   background: #fafafa;
 }
@@ -1443,9 +1427,8 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 
 .launch-detail__time {
   display: inline-block;
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0;
   color: #a1a1aa;
   margin-right: 0.65rem;
 }
@@ -1541,9 +1524,8 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
 }
 
 .launch-detail__swatch-hex {
-  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0;
 }
 
 .launch-detail__swatch-label {
@@ -1615,5 +1597,240 @@ html.js-reveal [data-reveal-row].is-revealed .min-w-0 {
     background-position: 0 0;
     -webkit-background-clip: text;
     background-clip: text;
+  }
+}
+
+/* Notebook layer: dotted paper on the home page, annotations in blue pen */
+:root {
+  --ink: #2f55d4;
+  --paper: 255 255 255;
+  --paper-dot: #cfcfd6;
+}
+
+.dark {
+  --ink: #9db4ff;
+  --paper: 9 9 11;
+  --paper-dot: #34343b;
+}
+
+/* The dots fade behind the text column so they never compete with the copy. */
+body:has(#hero) {
+  position: relative;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 32rem),
+      rgb(var(--paper) / 0.72) calc(50% - 23rem),
+      rgb(var(--paper) / 0.72) calc(50% + 23rem),
+      transparent calc(50% + 32rem)
+    ),
+    radial-gradient(var(--paper-dot) 1.1px, transparent 1.1px);
+  background-size:
+    auto,
+    22px 22px;
+}
+
+/* Pointer highlight, drawn by paper-dots.js between the paper and the content. */
+.paper-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.paper-dots canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.note,
+.signature {
+  font-family: var(--font-hand);
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.note svg,
+.ink-underline svg,
+.sketch svg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.note--peel {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 1rem 0.9rem 0 0;
+  font-size: 1.9rem;
+  transform: rotate(-2deg);
+}
+
+.note--peel svg {
+  width: 4.4rem;
+  height: 3.4rem;
+}
+
+/* Lives in the left margin, so only when there is one. */
+.note--here {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .note--here {
+    display: block;
+    position: absolute;
+    right: calc(100% + 2.6rem);
+    top: 0.85rem;
+    font-size: 1.8rem;
+    white-space: nowrap;
+    text-transform: none;
+    transform: rotate(-5deg);
+  }
+
+  .note--here svg {
+    position: absolute;
+    left: calc(100% + 0.2rem);
+    top: -0.55rem;
+    width: 1.9rem;
+  }
+}
+
+.ink-underline {
+  position: relative;
+  white-space: nowrap;
+}
+
+.ink-underline svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.38em;
+  width: 104%;
+  height: 0.5em;
+  stroke-width: 1.6;
+}
+
+.polaroid {
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  padding: 0.35rem 0.35rem 1rem;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.13),
+    0 6px 16px rgba(0, 0, 0, 0.11);
+  transform: rotate(-3deg);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .polaroid {
+  background: #e4e4e7;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polaroid:hover {
+    transform: rotate(1deg);
+  }
+}
+
+.sketch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  aspect-ratio: 16 / 9;
+  font-family: var(--font-hand);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: #71717a;
+}
+
+.dark .sketch {
+  color: #a1a1aa;
+}
+
+.sketch .sketch__box {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #a1a1aa;
+  stroke-dasharray: 9 8;
+}
+
+.dark .sketch .sketch__box {
+  stroke: #52525b;
+}
+
+.sketch .sketch__bulb {
+  width: 3rem;
+  stroke: currentColor;
+}
+
+.signature {
+  display: block;
+  width: fit-content;
+  margin-top: 0.6rem;
+  font-size: 2.7rem;
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+/* Handwriting: text is wiped in like a moving pen, then its strokes are drawn.
+   The padding keeps overhanging letters inside the mask. */
+.wipe {
+  display: block;
+  width: fit-content;
+  padding: 0.12em 0.2em;
+  margin-inline: -0.2em;
+  margin-top: -0.12em;
+}
+
+html.js-write .wipe {
+  mask-image: linear-gradient(100deg, #000 47%, transparent 53%);
+  mask-size: 240% 100%;
+  mask-position: 100% 0;
+  mask-repeat: no-repeat;
+}
+
+html.js-write [data-write] path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+}
+
+html.js-write .wipe.is-written,
+html.js-write .is-written .wipe {
+  animation: write-text var(--write-duration, 500ms) cubic-bezier(0.35, 0.1, 0.65, 1) both;
+}
+
+html.js-write .is-written path {
+  animation: draw-stroke 480ms cubic-bezier(0.4, 0, 0.2, 1) calc(var(--write-duration, 0ms) + 80ms)
+    both;
+}
+
+html.js-write .is-written path + path {
+  animation-duration: 180ms;
+  animation-delay: calc(var(--write-duration, 0ms) + 520ms);
+}
+
+@keyframes write-text {
+  to {
+    mask-position: 0 0;
+  }
+}
+
+@keyframes draw-stroke {
+  to {
+    stroke-dashoffset: 0;
   }
 }
