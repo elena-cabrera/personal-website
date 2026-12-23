@@ -9,6 +9,8 @@ interface Props {
   image?: string;
   showBackButton?: boolean;
   wide?: boolean;
+  /** Unlisted page: kept out of search engines and visit counts. */
+  unlisted?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   image = '/og/og-image.jpg',
   showBackButton = false,
   wide = false,
+  unlisted = false,
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? new URL('https://elenacabrera.xyz');
@@ -75,10 +78,19 @@ const ogImageHeight = 630;
     <meta name="twitter:image" content={ogImageURL} />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-    <script
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id="ce25274f-3090-403d-bd0b-c6d649ff1d8b"></script>
+    {unlisted && <meta name="robots" content="noindex, nofollow" />}
+    {
+      !unlisted && (
+        <script
+          is:inline
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="ce25274f-3090-403d-bd0b-c6d649ff1d8b"
+        />
+      )
+    }
+    {/* Vercel only serves this file on its own deployments. */}
+    {!unlisted && process.env.VERCEL && <script is:inline defer src="/_vercel/insights/script.js" />}
   </head>
   <body
     class="text-gray-900 dark:text-zinc-100"

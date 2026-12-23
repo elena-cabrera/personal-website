@@ -15,4 +15,16 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// Projects without a site of their own get a page here: what it is and how to get it.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    title: z.string(),
+    note: z.string(),
+    description: z.string(),
+    // A Mac app served from public/downloads.
+    download: z.object({ file: z.string(), size: z.string(), macos: z.number() }),
+  }),
+});
+
+export const collections = { blog, projects };

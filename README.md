@@ -92,6 +92,16 @@ The homepage blog section picks up new posts automatically (newest first).
 | `thumbnail`   | Path under `/public` (not shown at the moment)   |
 | `description` | Used for meta description                        |
 
+## Project pages
+
+A project without a site of its own gets a page at `/projects/{slug}/`: add `src/content/projects/{slug}.md`, put its installer in `public/downloads/`, and link it from `projects` in `src/pages/index.astro`. The page adds the download button and the steps macOS asks for the first time.
+
+`public/downloads/mirror.json` holds the build number that Mirror checks for updates: change it together with `Mirror.dmg`.
+
+## Visits
+
+`/analytics` shows the visits to every site in `api/analytics.js`. It is unlisted, not private: anyone with the address can open it. It needs Vercel hosting, `VERCEL_API_TOKEN` in the project's environment variables, and Web Analytics turned on for each project.
+
 ## Deploy
 
 Pushes to `main` build and deploy to GitHub Pages via Actions.
