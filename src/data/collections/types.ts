@@ -65,6 +65,7 @@ export type CollectionItem = {
   tags: string[];
   description?: string;
   author?: string;
+  /** Goodreads rating; whole or half stars (e.g. 3.5, 4.5) */
   rating?: number;
   year?: number;
   note?: string;
