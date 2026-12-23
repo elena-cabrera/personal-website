@@ -1,0 +1,23 @@
+---
+import '../styles/home.css';
+import '../styles/analytics.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Visits" description="Visits to my sites." unlisted>
+  <main class="home visits" aria-busy="true">
+    <header class="visits__head">
+      <h1>visits</h1>
+      <div class="visits__ranges" role="group" aria-label="Period">
+        <button type="button" data-days="7" aria-pressed="false">7 days</button>
+        <button type="button" data-days="30" aria-pressed="true">30 days</button>
+      </div>
+    </header>
+    <p class="visits__status" role="status">Loading…</p>
+    <ul class="visits__list"></ul>
+  </main>
+
+  <script>
+    import '../scripts/analytics.js';
+  </script>
+</BaseLayout>

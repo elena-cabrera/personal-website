@@ -1,0 +1,175 @@
+/* Project pages: a post, plus a way to get the thing. */
+.post__body ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.35rem;
+  list-style: decimal;
+}
+
+.post__body .download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-top: 1.75rem;
+  color: var(--quiet);
+}
+
+.post__body .download__button {
+  padding: 0.35rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--strong);
+  color: var(--page);
+  text-decoration: none;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.post__body .download__button:active {
+  transform: scale(0.97);
+}
+
+.post__body .download__button:focus-visible,
+.mirror__icon:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Mirror: a corner of the screen with the app in its menu bar. */
+.post__body .mirror {
+  margin-block: 1.75rem;
+}
+
+.mirror__screen {
+  position: relative;
+  height: 17.5rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: linear-gradient(160deg, #dfe4ee, #c3ccde);
+  color: #171717;
+}
+
+.dark .mirror__screen {
+  background: linear-gradient(160deg, #2b3140, #1b1f2a);
+  color: #ededed;
+}
+
+.mirror__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  height: 2rem;
+  padding-inline: 0.9rem;
+  background: rgb(255 255 255 / 0.45);
+  font-size: 0.8125rem;
+}
+
+.dark .mirror__bar {
+  background: rgb(0 0 0 / 0.25);
+}
+
+.mirror__bar .note {
+  font-size: 1.3rem;
+  color: inherit;
+  opacity: 0.7;
+  transform: rotate(-3deg);
+  transition: opacity 160ms ease;
+}
+
+.mirror[data-state='open'] .note {
+  opacity: 0;
+}
+
+.mirror__clock {
+  min-width: 2.6rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mirror__icon {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.5rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.mirror__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mirror[data-state='open'] .mirror__icon {
+  background: rgb(0 0 0 / 0.12);
+}
+
+.dark .mirror[data-state='open'] .mirror__icon {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.mirror__popover {
+  position: absolute;
+  top: 2.4rem;
+  right: 0.75rem;
+  display: grid;
+  width: min(24rem, calc(100% - 1.5rem));
+  aspect-ratio: 420 / 236;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 0.8rem 2rem -0.6rem rgb(0 0 0 / 0.45);
+  transform-origin: calc(100% - 4.6rem) 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 140ms ease,
+    visibility 0s 140ms;
+}
+
+.mirror[data-state='open'] .mirror__popover {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms ease;
+}
+
+.mirror__popover > * {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+
+.mirror__popover video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.mirror__popover p {
+  place-self: center;
+  max-width: 17rem;
+  text-align: center;
+}
+
+.mirror figcaption {
+  margin-top: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mirror__popover,
+  .mirror[data-state='open'] .mirror__popover {
+    transform: none;
+  }
+}

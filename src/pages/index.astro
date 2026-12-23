@@ -38,12 +38,27 @@ const jobs = [
 // `shots` fan out beside the row on hover; the first one lies on top.
 const projects = [
   {
+    name: 'guarana',
+    note: 'a little fruit that keeps your Mac awake',
+    logo: '/assets/images/projects/guarana.png',
+    url: 'https://guarana-teal.vercel.app',
+    shots: [{ src: '/assets/images/projects/guarana-panel.webp', width: 480, height: 755 }],
+    isNew: true,
+  },
+  {
+    name: 'mirror',
+    note: 'check your face in the menu bar before a call',
+    logo: '/assets/images/projects/mirror.svg',
+    url: '/projects/mirror/',
+    shots: [{ src: '/assets/images/projects/mirror-panel.webp', width: 480, height: 330 }],
+    isNew: true,
+  },
+  {
     name: 'semafor',
     note: 'a menu bar dot that warns you when your Mac runs hot',
     logo: SemaforMark,
     url: 'https://semafor.elenacabrera.xyz',
     shots: [{ src: '/assets/images/projects/semafor-panel.webp', width: 480, height: 736 }],
-    isNew: true,
   },
   {
     name: 'markdown-os',
@@ -66,6 +81,7 @@ const monthYear = (date: Date) =>
   date
     .toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' })
     .toLowerCase();
+const newTab = { target: '_blank', rel: 'noopener noreferrer' };
 const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---
 
@@ -145,7 +161,7 @@ const domain = (url: string) => new URL(url).hostname.replace(/^www\./, '');
         {
           projects.map((project) => (
             <li>
-              <a class="row" href={project.url} target="_blank" rel="noopener noreferrer">
+              <a class="row" href={project.url} {...(project.url.startsWith('/') ? {} : newTab)}>
                 {typeof project.logo === 'string' ? (
                   <img class="row__logo" src={project.logo} alt="" width="18" height="18" />
                 ) : (
