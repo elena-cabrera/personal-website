@@ -193,6 +193,83 @@
   }
 }
 
+/* One-way door: one-way-door.js draws it, this is the pen and the crayons. */
+.door {
+  position: relative;
+}
+
+.door__scene {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+.door button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.door__scene svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 400 / 205;
+}
+
+.door__scene path {
+  fill: none;
+  stroke: var(--strong);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.door .door__fill,
+.door .door__dark {
+  fill: var(--page);
+  stroke: none;
+}
+
+.door .door__dark { fill: var(--rule); }
+.door .door__knob { fill: var(--strong); }
+.door .door__sun { stroke: #efb94f; stroke-width: 2.25; }
+.door .door__red { stroke: #ed705a; stroke-width: 2.25; }
+.door .door__blue { stroke: #5f8fe0; stroke-width: 2.25; }
+
+/* Undo, in the corner once the walk is over. */
+.door__reset {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--quiet);
+  cursor: pointer;
+  transition: color 160ms ease, opacity 300ms ease;
+}
+
+.door__reset[hidden] {
+  display: none;
+}
+
+.door__reset:hover {
+  color: var(--strong);
+}
+
+@starting-style {
+  .door__reset {
+    opacity: 0;
+  }
+}
+
+.door figcaption {
+  min-height: 1.55em;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
 /* Polish: once in view, the filler fades (--at says when each word goes) until
    only the four words that meant something are left. */
 @property --peel {

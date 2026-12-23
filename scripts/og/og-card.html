@@ -146,6 +146,22 @@
         font-weight: 500;
         color: var(--strong);
       }
+
+      .quote {
+        margin-top: 48px;
+        padding: 32px 40px;
+        border-left: 5px solid var(--strong);
+        background: color-mix(in srgb, var(--strong) 4%, transparent);
+        font-size: 42px;
+        line-height: 1.4;
+        color: var(--strong);
+      }
+
+      .quote p + p {
+        margin-top: 12px;
+        font-size: 34px;
+        color: var(--quiet);
+      }
     </style>
   </head>
   <body>
@@ -180,6 +196,13 @@
 
     <template id="the-illusion-of-quality">
       <p class="sheet"><b>We</b> propose a comprehensive, scalable framework. Robust teams <b>don’t</b> operate in silos: they <b>know</b> that strategic alignment unlocks synergies at every level, creating holistic value that has <b>yet</b> to be fully leveraged across the organization.</p>
+    </template>
+
+    <template id="freedom-is-a-one-way-door">
+      <div class="quote">
+        <p>Once people experience working on something that they care about… they’re unemployable.</p>
+        <p>— Naval Ravikant</p>
+      </div>
     </template>
 
     <script>

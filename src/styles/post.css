@@ -81,6 +81,19 @@
   color: var(--quiet);
 }
 
+/* Quotes: a grey callout with a dark edge. The last line says whose words they are. */
+.post__body blockquote {
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--strong);
+  background: color-mix(in srgb, var(--strong) 4%, transparent);
+}
+
+.post__body blockquote p + p {
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+
 .post__body img {
   width: 100%;
   border-radius: 0.5rem;
