@@ -1096,6 +1096,14 @@ Site: https://elenacabrera.xyz
 Collections (read): https://elenacabrera.xyz/collections?type=book&status=read
 Collections (want to read): https://elenacabrera.xyz/collections?type=book&status=to-read
 
+## El brillo de las luciérnagas
+- URL: https://www.goodreads.com/book/show/22533436
+- Author: Paul Pen
+- Year: 2013
+- Status: read
+- Rating: 3
+- Tags: fiction
+
 ## El imperio final (Nacidos de la bruma, #1)
 - URL: https://www.goodreads.com/book/show/7183286
 - Author: Brandon Sanderson
@@ -1483,6 +1491,27 @@ This is a heartwarming and comforting read that contains a collection of short �
 - Status: read
 - Rating: 3
 - Tags: product
+
+## Mil cosas
+- URL: https://www.goodreads.com/book/show/238906814
+- Author: Juan Tallón
+- Year: 2025
+- Status: to-read
+- Tags: fiction
+
+## El extranjero
+- URL: https://www.goodreads.com/book/show/1836303
+- Author: Albert Camus
+- Year: 1942
+- Status: to-read
+- Tags: fiction
+
+## La metamorfosis
+- URL: https://www.goodreads.com/book/show/59186
+- Author: Franz Kafka
+- Year: 1915
+- Status: to-read
+- Tags: fiction
 
 ## El hombre en busca de sentido
 - URL: https://www.goodreads.com/book/show/28319327
